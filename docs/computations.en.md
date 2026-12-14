@@ -88,6 +88,17 @@ Each program below ran successfully outside the 85 commands above. From `computa
 
 </details>
 
+## Two independent checks of terminal paths
+
+Let $H$ be finite and simple. The two distinct terminals $s,t$ have degree at least two and all other vertices have degree at least three. Suppose $H+st$ is 2-connected and $H$ contains no cycle of length 4, 8 or 16. The [ear reduction (Chinese)](notes/eg64-long-terminal-paths-in-two-ended-networks.zh.md) and [extended checks](notes/eg64-dec10-external.en.md) imply a simple $s,t$-path of length at least 16, with no diameter bound. Run the following separately from the 85 commands above, starting in `computations`. The [first checker](../computations/verify_dec10_terminal_ears.mjs) enumerates disjoint legs. The [second](../computations/crosscheck_short_terminal_ears.mjs) tests terminal paths directly after an ear is added.
+
+~~~sh
+node verify_dec10_terminal_ears.mjs 12 13 14 15
+node crosscheck_short_terminal_ears.mjs 15
+~~~
+
+Once the direct test finds an overlong path, it skips longer ears between the same two vertices. The old graph had no such path, so the witness traverses the entire new ear. Substituting a longer ear preserves this violation. The state and leaf counts agree for each maximum length from 12 through 15. The direct run can take several hours and can be split. Use `node crosscheck_short_terminal_ears.mjs 15 15` for the last case alone, which visits 284,444 states and 155,305 leaves. This gives no exclusion for maximum length 16.
+
 ## Other programs
 
 The [directory](../computations) includes additional search and verification code outside the selected suites. Use each linked note for arguments and parameter ranges. Some standalone programs write data, use additional software such as `z3-solver`, C++, C# or [plantri](https://users.cecs.anu.edu.au/~bdm/plantri/), or rely on external catalogues. In commands from a note, start in `computations` unless another directory is specified. Enumeration logs, executables and external paper files are omitted. [Separate Lean dependency checks](declarations.en.md)

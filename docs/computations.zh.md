@@ -88,6 +88,17 @@ node crosscheck_dec10_compact_shore_d4.mjs 12600 1 2 3 4 5 6 7 8
 
 </details>
 
+## 端路长度的两种独立检查
+
+设有限简单图 $H$ 的两个不同端点 $s,t$ 各至少二度，其余点至少三度，$H+st$ 二点连通，且 $H$ 不含四、八、十六圈。[加耳归约](notes/eg64-long-terminal-paths-in-two-ended-networks.zh.md)与[后续检查](notes/eg64-dec10-external.zh.md)给出一条至少十六步的简单 $s,t$ 路，不设直径上限。以下两次运行从 `computations` 目录执行，不计入上表的 85 条命令。第一份[检查器](../computations/verify_dec10_terminal_ears.mjs)枚举不交接路，第二份[检查器](../computations/crosscheck_short_terminal_ears.mjs)直接在加耳后的图上检查端路。
+
+~~~sh
+node verify_dec10_terminal_ears.mjs 12 13 14 15
+node crosscheck_short_terminal_ears.mjs 15
+~~~
+
+直接法一旦在新图中得到过长端路，就跳过同一对端点间更长的耳。旧图没有过长端路，故该路必经过整条新耳，换成长耳后仍然过长。两种方法在 12 至 15 档的状态数与叶数全部相同。直接法可能耗时数小时，可分段运行。最后一档用 `node crosscheck_short_terminal_ears.mjs 15 15` 单独重放，共访问 284,444 个状态、155,305 个叶子。不能据此排除最长端路为 16 的情形。
+
 ## 其他程序
 
 [计算目录](../computations)还保留未列入上述各组的搜索和核验程序。论证和参数范围按各专题说明读取。部分单独程序会写出数据，或者需要 `z3-solver`、C++、C#、[plantri](https://users.cecs.anu.edu.au/~bdm/plantri/) 等其他软件和外部目录数据。专题中的命令除另有说明外均从 `computations` 目录执行。未收录枚举日志、可执行文件或外部论文原件。[Lean 依赖独立核验](declarations.zh.md)
