@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n445) · [资料目录](../library.zh.md#n445) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [非空有限族及完美匹配的主结论](../../lean/Erdos64/SmallThetaQuotient.lean#L830)由一般小 theta 定理覆盖，并有[纯型对数上界](../../lean/Erdos64/SmallThetaBranching.lean#L2313)。末尾未覆盖全部点和混合三角形的拓展另证。
 
 设有限简单图中有若干两两点不交的 $\Theta(1,2,4)$，每个这样的 theta 由两端 $u,v$ 和三条臂 $uv,ucv,udefv$ 组成。把四个二度点 $c,d,e,f$ 称为接口。若有一组不属于各 theta 的边，在所有这些接口上构成完美匹配，则原图含长度为二次幂的简单环。允许匹配边位于同一部件的两个接口之间，也允许两个部件间有多条匹配边；无须对收缩商图的围长、连通度或阶数作要求。部件族取为非空。
 

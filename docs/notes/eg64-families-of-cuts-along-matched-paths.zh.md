@@ -1,6 +1,6 @@
 # 两组匹配路径上的割与幂长简单圈
 
-[English catalogue](../library.en.md#n133) · [资料目录](../library.zh.md#n133) · [Lean 范围](../lean.zh.md)
+[English](eg64-families-of-cuts-along-matched-paths.en.md) · [资料目录](../library.zh.md#n133) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

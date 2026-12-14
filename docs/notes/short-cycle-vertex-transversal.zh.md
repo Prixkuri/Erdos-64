@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n422) · [资料目录](../library.zh.md#n422) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [外耳引理](../../lean/Erdos64/ShortCyclePacking.lean#L55)和[删边后的谱推论](../../lean/Erdos64/ReducedCore.lean#L44)已有证明。另见更强的[常数长度打包](../../lean/Erdos64/FixedGirthConclusion.lean#L31)。这里的奇偶二择和具体尺度仍单独论证。
 
 存在绝对常数 $c>0$。设 $G$ 是充分大的 $n$ 点有限简单图，最小度至少三，且没有二次幂长简单环。令
 

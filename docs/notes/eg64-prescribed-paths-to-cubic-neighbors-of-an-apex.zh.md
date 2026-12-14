@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n217) · [资料目录](../library.zh.md#n217) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [两侧各至少四个原三度邻点](../../lean/Erdos64/VertexDeletion.lean#L123)已有证明。本文新增的路族与避点性质按书面论证列出。
 
 设 $G$ 是按阶数最小的 Erdős–Gyárfás 反例，$H=G-z$ 二部，固定二染色 $U,W$。记 $P\subseteq U,Q\subseteq W$ 为 $z$ 的原三度邻点，$T=P\cup Q$。度数未标 $H$ 时均在 $G$ 中计算。一族路彼此顶点不交，允许起点已在目标集时取零步路，故终点也必须不同。已知两色各有至少四个这样的邻点，且 $P,Q$ 之间存在四条不交路。[原有的四条路](../chapters/separators.zh.md#sec-6-9)
 

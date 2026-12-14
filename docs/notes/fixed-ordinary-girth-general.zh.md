@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n316) · [资料目录](../library.zh.md#n316) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [固定普通围长](../../lean/Erdos64/FixedGirthConclusion.lean#L24)和[线性打包](../../lean/Erdos64/FixedGirthConclusion.lean#L31)均已证。指定长度的辅助窗口需要另给合规环段，见[量词对照](../lean.zh.md)。
 
 **定理。** 存在绝对整数 $g_*$，使每个非空有限简单图只要最小度至少三、普通围长至少 $g_*$，就含有长度为二次幂的简单环。最大度与阶数均任意。等价地，每个反例都含一个小于 $g_*$ 步的简单环。这个短环可以为奇环。
 

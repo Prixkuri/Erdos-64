@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n416) · [资料目录](../library.zh.md#n416) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [§6.15](../../lean/Erdos64/SchurBoundaryClassification.lean#L251)给出取等时的十圈和独立边支撑。本文的 251 点下界和进一步限制仍依赖纸面推导与有限普查。
 
 设 $G$ 是按阶数最小的反例，$x$ 命中全部奇环且是唯一高度点，$d_G(x)=12$。记 $H=G-x$，二部色类为 $U,W$，两侧各有六个 $x$ 的邻点，分别组成 $T,S$。其余点称为普通点。使用[边界消元中的普通块与行标签](five-boundary-parity.zh.md)，记普通点之间的二部矩阵为 $F$，它在二元域上可逆。行标签为
 $$

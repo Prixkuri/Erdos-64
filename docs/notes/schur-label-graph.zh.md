@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n415) · [资料目录](../library.zh.md#n415) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [十二度下界及取等支撑](../../lean/Erdos64/SchurBoundaryClassification.lean#L251)已在全局最小性、所有奇圈经过指定点且其余点均三度的条件下证明。任意边界大小的附加分类不一并声称。
 
 设 $G$ 是按阶数在所有有限简单图中最小的 Erdős–Gyárfás 反例，所有奇环都经过 $x$，其余点均为三度。则 $d_G(x)\ge12$。更一般地，下文给出任意边界大小的矩阵结构，以及其中几类不可能的分量组合。
 

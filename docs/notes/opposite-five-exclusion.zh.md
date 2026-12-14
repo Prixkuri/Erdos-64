@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n382) · [资料目录](../library.zh.md#n382) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [五位标签有限排除](../../lean/Erdos64/FiveBitLabels.lean#L43)已证。由原图构造标签并验证适用条件仍是纸面步骤。
 
 设 $G$ 是在所有有限简单图中按顶点数最小的 Erdős–Gyárfás 反例，顶点 $x$ 命中全部奇环。若 $x$ 以外恰有两个高度点 $a,b$，$x,a,b$ 两两不相邻，且 $a,b$ 分居 $G-x$ 的两侧，则 **$a,b$ 不能同时为五度**。
 

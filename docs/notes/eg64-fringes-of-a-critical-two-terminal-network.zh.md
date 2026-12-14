@@ -1,8 +1,8 @@
 # 临界端路谱的两端缺口
 
-[English catalogue](../library.en.md#n142) · [资料目录](../library.zh.md#n142) · [Lean 范围](../lean.zh.md)
+[English](eg64-fringes-of-a-critical-two-terminal-network.en.md) · [资料目录](../library.zh.md#n142) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 取一座真实的无幂圈两端网络，两端至少二度、内部点至少三度。设每种简单端路的步数加一构成集合 $D$，其端值为 $w,2w$。假定差分公约数为一；对[临界小网络](eg64-spqr-series-order.zh.md#两端之间的可选长度)，两种奇偶和一步差或两步差已保证这一点。令
 $$

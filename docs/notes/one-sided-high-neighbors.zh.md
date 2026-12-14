@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n378) · [资料目录](../library.zh.md#n378) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [另一高度点时的十一度下界](../../lean/Erdos64/ApexBlockReduction.lean#L215)已证。文末更强的十三度下界及其余分类仍依赖书面论证。
 
 设 $G$ 是在所有有限简单图中按阶数最小的 Erdős–Gyárfás 反例，所有奇环都经过 $x$。令 $U,W$ 为 $H=G-x$ 的两个色类，各有 $t$ 个点；$T=U\cap N(x)$、$S=W\cap N(x)$ 的大小分别记为 $q,s$。由[定理 6.8–6.9](../chapters/separators.zh.md#sec-6-9)，$s,q\ge4$。
 

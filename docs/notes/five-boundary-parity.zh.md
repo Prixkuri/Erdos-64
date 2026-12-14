@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n308) · [资料目录](../library.zh.md#n308) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [普通块可逆性](../../lean/Erdos64/SchurOrdinaryBlock.lean#L160)有相应声明。五标点情形最终由[十二度下界](../../lean/Erdos64/SchurBoundaryClassification.lean#L251)排除，本文的中间矩阵分类并非逐项形式化。
 
 设 $G$ 是按顶点数最小的 Erdős–Gyárfás 反例，所有奇环经过同一点 $x$，其余每点均为三度。设 $H=G-x$ 的两个色类 $U,W$ 各有 $t$ 点，$T=U\cap N_G(x)$、$S=W\cap N_G(x)$ 各有五点。这里称 $T,S$ 中的顶点为标点。标点在 $H$ 中为二度，其余点为三度。以下矩阵和奇偶计数均在 $\mathbb F_2$ 上。
 

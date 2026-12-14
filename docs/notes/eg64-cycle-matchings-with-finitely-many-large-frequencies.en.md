@@ -4,7 +4,7 @@
 
 > Written result. No complete Lean proof is claimed.
 
-Use the numbering, unnormalized Fourier transform and additive energy $E(S)$ from [Exact length windows for two tracks and a Hamilton cycle](eg64-four-rung-cycles-at-low-energy.zh.md). Suppose $n\to\infty$, $E(S)\le Cn^2$ and there are at most $K$ nonzero frequencies, allowed to vary arbitrarily with $n$, outside which and the origin
+Use the numbering, unnormalized Fourier transform and additive energy $E(S)$ from [Exact length windows for two tracks and a Hamilton cycle](eg64-four-rung-cycles-at-low-energy.en.md). Suppose $n\to\infty$, $E(S)\le Cn^2$ and there are at most $K$ nonzero frequencies, allowed to vary arbitrarily with $n$, outside which and the origin
 $$
     \max |\widehat{\mathbf1_S}(u,v)|=o(n).
 $$
@@ -39,7 +39,7 @@ The representation above chooses a pair $(A_i,B_i)\in\mathcal P$ for each cross 
 
 ## Limiting count for the actual congruence
 
-On the original coordinates place triangular windows $W_i$ as in the [six-arc and general even-arc constructions](eg64-four-rung-cycles-at-low-energy.zh.md). All centers are functions of $T_n,n,k$, and the half-width is $\lfloor n/(100k)\rfloor$. First pass to a subsequence with $T_n/n$ convergent, so the normalized centers converge. Each discrete one-dimensional triangular window is a circle tent function restricted to the grid, with normalized half-width tending to $1/(100k)$. They uniformly approximate the corresponding continuous tents.
+On the original coordinates place triangular windows $W_i$ as in the [six-arc and general even-arc constructions](eg64-four-rung-cycles-at-low-energy.en.md). All centers are functions of $T_n,n,k$, and the half-width is $\lfloor n/(100k)\rfloor$. First pass to a subsequence with $T_n/n$ convergent, so the normalized centers converge. Each discrete one-dimensional triangular window is a circle tent function restricted to the grid, with normalized half-width tending to $1/(100k)$. They uniformly approximate the corresponding continuous tents.
 
 Replace the matching density in the original count by $Q(b_n(x),b_n(y))/n$. The density difference has maximum unnormalized Fourier coefficient $o(n)$ and global sum of fourth powers of moduli $O_{C,K}(n^4)$, using $E(S)$ for the matching and at most $h+1$ coefficients for the model. Thus on any translated diagonal its $\ell^k$ norm is $o(n)$, and the corresponding norms for matching and model are both $O_{C,K}(n)$. Using the window frequency $\ell^1$ norm of one and $k$-factor Hölder to replace one factor at a time, the weighted counts differ by $o(n^{k-1})$.
 

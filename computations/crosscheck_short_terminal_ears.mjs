@@ -57,4 +57,7 @@ function verify(maximum) {
 }
 
 const limit = Number(process.argv[2] ?? 11);
-for (let k = 1; k <= limit; k++) console.log(verify(k));
+// Optional lower endpoint for resuming an independent run.
+const first = Number(process.argv[3] ?? 1);
+assert(Number.isSafeInteger(first) && Number.isSafeInteger(limit) && first >= 1 && first <= limit);
+for (let k = first; k <= limit; k++) console.log(verify(k));

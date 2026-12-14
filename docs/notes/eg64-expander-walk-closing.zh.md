@@ -1,8 +1,8 @@
 # 用三条擦环随机游走闭合出指定偶长圈
 
-[English catalogue](../library.en.md#n129) · [资料目录](../library.zh.md#n129) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-walk-closing.en.md) · [资料目录](../library.zh.md#n129) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 Lean 覆盖[停时方案的碰撞界](../../lean/Erdos64/ExpanderClosingUnion.lean#L127)和[已打包数据的闭合](../../lean/Erdos64/ExpanderEvenWindow.lean#L8)，后者按每类 $18(L+1)$ 个位置准备。前半篇预抽所有桥的独立版本按书面证明列出。
 
 设 $G$ 是 $n$ 个顶点的有限简单图，最大度至多固定的 $D$。使用对称的懒随机游走，每条原边的转移概率为 $1/(2D)$，在 $v$ 原地停留的概率为 $1-d(v)/(2D)$。平稳分布是均匀分布。设整数 $L=O(\log n)$ 满足
 

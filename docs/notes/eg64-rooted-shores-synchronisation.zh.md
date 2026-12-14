@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n228) · [资料目录](../library.zh.md#n228) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
-> 书面与计算材料，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。 [割点两侧的阶数](../../lean/Erdos64/NearDyadicShore.lean#L797)已有证明。从过根圈长不超过四种推出二连通反例仍依赖有限计算与书面论证。
 
 设 $G$ 在全部最小度至少三且没有二次幂长简单圈的有限简单图中按阶数最小。若 $G$ 有割点 $r$，则它由两个等阶的二点连通块仅在 $r$ 相交而成。任取其中一个 $b$ 点块 $B$，设 $s,t$ 是 $r$ 在 $B$ 中的两个邻点，$H=B-r$。记 $D$ 为 $H$ 中简单 $s,t$ 路的边数集合。经过 $r$ 的圈长组成 $D+2$。写 $\mathcal P=\{4,8,16,\ldots\}$。[最小阶叶块](eg64-two-pole-leaf-blocks.zh.md)
 

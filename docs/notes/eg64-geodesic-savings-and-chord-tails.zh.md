@@ -1,6 +1,6 @@
 # 测地路的省点数与大跨度弦的尾界
 
-[English catalogue](../library.en.md#n143) · [资料目录](../library.zh.md#n143) · [Lean 范围](../lean.zh.md)
+[English](eg64-geodesic-savings-and-chord-tails.en.md) · [资料目录](../library.zh.md#n143) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 
@@ -68,7 +68,7 @@ $$2m=r+t-d\le (29r-d)/22.$$
 
 ## 跨度尾界与圆周上的总弦数
 
-在长 $q$ 的圆周加上任意匹配弦，假设所得子图没有任何好长圈。记 $\alpha=123/128$。两段点不交的连续圆弧分别有 $b_1,b_2$ 个顶点时，连接它们的弦至多有 $(3/5)(b_1+b_2)^\alpha$ 根。这是 [Rehwaldt 的二维点集定理](https://github.com/lollipoll/erdos-gyarfas/blob/main/paper2_clawfree/manuscript/clawfree_eg.tex#L85-L96) 对端点坐标 $(i+j,i-j)$ 的应用；两条弦与两条圆弧内的端点路径围出长度 $|i-i'|+|j-j'|+2$ 的底圈。
+在长 $q$ 的圆周加上任意匹配弦，假设所得子图没有任何好长圈。记 $\alpha=123/128$。两段点不交的连续圆弧分别有 $b_1,b_2$ 个顶点时，连接它们的弦至多有 $(3/5)(b_1+b_2)^\alpha$ 根。这是 [Rehwaldt 的二维点集定理](https://github.com/lollipoll/erdos-gyarfas/blob/main/paper2_clawfree/manuscript/clawfree_eg.tex#L85-L96) 对端点坐标 $(i+j,i-j)$ 的应用；新坐标和为偶数，匹配使各点的两个新坐标之和互异、之差也互异。两条弦与两条圆弧内的端点路径围出长度 $|i-i'|+|j-j'|+2$ 的底圈，正是新坐标的最大范数距离加二。各坐标全距至多为 $b_1+b_2-2$。
 
 给定 $s\ge2$，把跨度在 $[s,2s)$ 的弦单独计数。沿圆周依次分段，每段至多 $\lfloor s/2\rfloor$ 点，除最后一段外均取满。弦端必在不同段中；其短弧不到 $2s$ 步，所以每一段只需考虑圆周两个方向固定数目的近邻段，包括越过唯一可能较短的尾段。段数 $O(q/s)$，每对之间 $O(s^\alpha)$ 根，因此这一档总计 $O(qs^{\alpha-1})$。从 $s=k\ge2$ 起逐次翻倍直到 $q/2$，几何求和知跨度至少 $k$ 的弦数为 $O(qk^{-5/128})$。常数独立于 $q,k$。
 

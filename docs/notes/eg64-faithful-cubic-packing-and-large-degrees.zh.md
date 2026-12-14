@@ -1,6 +1,6 @@
 # 三正则展开中有多少条同长圈可以原样收回
 
-[English catalogue](../library.en.md#n132) · [资料目录](../library.zh.md#n132) · [Lean 范围](../lean.zh.md)
+[English](eg64-faithful-cubic-packing-and-large-degrees.en.md) · [资料目录](../library.zh.md#n132) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

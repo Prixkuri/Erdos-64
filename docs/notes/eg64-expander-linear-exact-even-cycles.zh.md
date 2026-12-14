@@ -1,6 +1,6 @@
 # 二点连通扩张图中从对数到线性阶的精确偶圈长
 
-[English catalogue](../library.en.md#n126) · [资料目录](../library.zh.md#n126) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-linear-exact-even-cycles.en.md) · [资料目录](../library.zh.md#n126) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

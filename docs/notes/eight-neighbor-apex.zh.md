@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n301) · [资料目录](../library.zh.md#n301) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [§6.14](../../lean/Erdos64/ApexBlockReduction.lean#L215)含下界 10、恰有另一高度点时的下界 11 和末尾推论，依赖原生计算。其余点全三度时，[§6.15](../../lean/Erdos64/SchurBoundaryClassification.lean#L251)进一步提高到 12。
 
 设 $G$ 是在**所有**有限简单图中按顶点数最小的 Erdős–Gyárfás 反例。若每个奇环都经过同一点 $x$，且其余顶点均为三度，则
 

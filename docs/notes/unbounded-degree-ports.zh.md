@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n464) · [资料目录](../library.zh.md#n464) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 ## 可以直接取实际子图的情形
 

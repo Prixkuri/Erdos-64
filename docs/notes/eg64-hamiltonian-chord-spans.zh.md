@@ -1,6 +1,6 @@
 # Hamilton 圈上连续顶点的弦跨度
 
-[English catalogue](../library.en.md#n146) · [资料目录](../library.zh.md#n146) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
+[English](eg64-hamiltonian-chord-spans.en.md) · [资料目录](../library.zh.md#n146) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
 > 书面与计算材料，未声明完整 Lean 证明。
 

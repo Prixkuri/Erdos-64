@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n293) · [资料目录](../library.zh.md#n293) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 设 $\mathcal P=\{4,8,16,\ldots\}$。对于有两个不同端口 $s,t$ 的图 $H$，记 $L(H)$ 为其中简单 $s,t$ 路的长度集合，长度均按边数计。以下区间只取整数。
 

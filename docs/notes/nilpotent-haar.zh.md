@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n368) · [资料目录](../library.zh.md#n368) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 **定理。** 在有限幂零群 $H$ 的两个副本之间，按三个不同标签 $s_0,s_1,s_2$ 连边 $x_L\sim(xs_i)_R$。所得图含二次幂长简单环。若有更多匹配，可任选三个。这覆盖了两侧是一个幂零群的两个自由轨道、且所有边均跨越两侧的图。Burkhart 的幂零群定理处理按群本身定义的 Cayley 图；这里的 Haar 图有两份群元素作顶点。[Burkhart 推论 1.4](https://arxiv.org/html/2611.05060v1#S1)
 

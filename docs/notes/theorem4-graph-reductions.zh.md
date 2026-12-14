@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n443) · [资料目录](../library.zh.md#n443) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [定理 4](../../lean/Erdos64/TheoremFour.lean#L10)已完成原图结论。可对照[拆点核心](../../lean/Erdos64/GraphReduction.lean#L827)与[底图回投](../../lean/Erdos64/BottomApplication.lean#L43)。不把正文各个严格不等式与中间见证都视为同一份 Lean 声明。
 
 设 $G$ 是 $n$ 点有限简单图，最小度至少三。固定整数 $L\ge5$，假定 $G$ 没有长度至多 $4L+4$ 的简单偶环。下证存在有限简单图 $Z,J$ 和图同态 $\phi:Z\to J$，满足以下条件。
 

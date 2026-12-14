@@ -1,6 +1,6 @@
 # 稀疏割留下的扩张子图
 
-[English catalogue](../library.en.md#n128) · [资料目录](../library.zh.md#n128) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-sparse-islands.en.md) · [资料目录](../library.zh.md#n128) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

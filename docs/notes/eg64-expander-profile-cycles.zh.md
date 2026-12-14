@@ -1,8 +1,8 @@
 # 依点集大小衰减的扩张率与精确偶圈
 
-[English catalogue](../library.en.md#n127) · [资料目录](../library.zh.md#n127) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-profile-cycles.en.md) · [资料目录](../library.zh.md#n127) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [对数型](../../lean/Erdos64/ExpanderProfileEvenWindow.lean#L308)和[幂型 $d>4$](../../lean/Erdos64/ExpanderProfileEvenWindow.lean#L224)的区间及[相应幂圈推论](../../lean/Erdos64/ExpanderProfilePowerCycles.lean#L85)已有 Lean 证明。四维临界仅有[部分估计](../../lean/Erdos64/ExpanderCriticalProfile.lean#L304)，临界窗口与递归稀疏割仍靠书面推导。
 
 **定理。** 固定 $D,\kappa>0,\ a\ge0,\ \eta>0,\ m_0\ge3$，其中 $D$ 和 $m_0$ 是整数。设有限简单二点连通图 $G$ 有 $n$ 个顶点，$3\le\delta(G)\le\Delta(G)\le D$，且每个 $1\le |S|\le n/2$ 的点集满足
 $$

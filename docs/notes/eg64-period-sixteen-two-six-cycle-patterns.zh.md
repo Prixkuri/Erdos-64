@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n203) · [资料目录](../library.zh.md#n203) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 在通过幂圈判定的有限模板中，设去掉枢纽后，两条并联三步路
 $$

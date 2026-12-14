@@ -1,6 +1,6 @@
 # 近最小加性能量的双圈匹配含四横边长圈
 
-[English catalogue](../library.en.md#n141) · [资料目录](../library.zh.md#n141) · [Lean 范围](../lean.zh.md)
+[English](eg64-four-rung-cycles-at-low-energy.en.md) · [资料目录](../library.zh.md#n141) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

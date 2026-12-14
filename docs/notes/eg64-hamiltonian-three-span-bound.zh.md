@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n150) · [资料目录](../library.zh.md#n150) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 **定理。** 存在绝对常数 $N_3$，使任一有 Hamilton 圈的有限简单三正则图，只要在指定 Hamilton 圈上的补匹配至多用三种跨度且图有至少 $N_3$ 个顶点，就含二次幂长简单圈。此证明不确定 $N_3$ 的数值。
 

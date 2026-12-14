@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n458) · [资料目录](../library.zh.md#n458) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [删一条边后的奇圈](../../lean/Erdos64/BipartiteCore.lean#L411)与[二部降阶](../../lean/Erdos64/BipartiteCore.lean#L167)已有证明。两条同色边的分类和进一步条件另证。
 
 设 $G$ 是在全部有限简单图中按阶数最小的 Erdős–Gyárfás 反例。假定某个二染色至多有两条同色边。记 $H$ 为只保留异色边的生成子图。下述结论给出检验这一分支的必要条件。二染色允许相邻点同色。
 

@@ -1,14 +1,16 @@
 # 保留多段指定弧的半阶缩圈与有界跨度弦
 
-[English catalogue](../library.en.md#n144) · [资料目录](../library.zh.md#n144) · [Lean 范围](../lean.zh.md)
+[English](eg64-hamiltonian-bounded-span-reservoir.en.md) · [资料目录](../library.zh.md#n144) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 设 $P_n$ 是不超过 $n$ 的最大二次幂。固定 $0<\tau<1/4$、$\rho>0$ 与整数 $w\ge2$。若一个充分大的 $n$ 点三正则简单图有 Hamilton 圈，其中至少 $\rho n$ 根匹配弦在该圈上的跨度至多 $w$，且
 
 $$\tfrac12+\tau\le P_n/n\le1-\tau,$$
 
 则图有二次幂长简单圈。跨度是两端点间较短圈弧的边数。短弦可以高度集中，其长度减一也不用与目标同余。
+
+**范围与后续结果。** 下文跨过半阶的论证引用了含至多 26 点有限核验的窗口端距估计。[后续的交错弦论证](eg64-even-surplus-from-crossing-support.zh.md)在充分大阶数下去掉了开头的比例区间限制及末节的奇偶限制。
 
 ## 保住若干弧边并逐次缩圈
 

@@ -1,10 +1,12 @@
 # 交错的宏观弦与保持偶长的半阶缩圈
 
-[English catalogue](../library.en.md#n122) · [资料目录](../library.zh.md#n122) · [Lean 范围](../lean.zh.md)
+[English](eg64-even-surplus-from-crossing-support.en.md) · [资料目录](../library.zh.md#n122) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 **定理。** 给定整数 $w\ge2$ 和 $\rho>0$。充分大的三正则 Hamilton 简单图中，若指定的 Hamilton 圈至少有 $\rho n$ 根匹配弦的跨度不超过 $w$，则图中有二次幂长度的简单圈。因而在阶数趋于无穷的三正则 Hamilton 反例列上，每个固定跨度上界所覆盖的弦数都是 $o(n)$。
+
+本论证调用的窗口端距估计用到了至多 26 点的有限核验。远弦数量下界使用所引笔记中接近线性的跨度版本，取 $\gamma=1/2$。
 
 以下排除最后一种奇偶障碍。沿假想反例的子列，固定一个出现正比例次的跨度 $s\le w$。贪心可取 $\alpha n$ 段点不交的 $s$ 步短弧，每段可用其弦替换，恰好省 $d=s-1$ 步。常数 $\alpha>0$ 固定。写 $P$ 为不超过 $n$ 的最大二次幂。$P/n$ 趋于 $(1/2,1)$ 中某值时，已有保留短弧的半阶缩圈定理。余下取 $T=P$ 或 $T=P/2$，使 $T/n\to1/2$。新证明使基础圈在越过半阶时仍为偶长，适用于 $d$ 的两种奇偶。[有界跨度储备与调模](eg64-hamiltonian-bounded-span-reservoir.zh.md)
 

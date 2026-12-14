@@ -1,8 +1,8 @@
 # 一个偶圈上由小倍增集合覆盖的匹配弦
 
-[English catalogue](../library.en.md#n145) · [资料目录](../library.zh.md#n145) · [Lean 范围](../lean.zh.md)
+[English](eg64-hamiltonian-chord-matchings-with-small-doubling.en.md) · [资料目录](../library.zh.md#n145) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 以 $\mathbb Z/n$ 给一个长为偶数 $n$ 的简单圈编号。取一组两两无公共顶点的弦，每根弦 $ij$ 可用 $(i,j)$ 或 $(j,i)$ 表示。
 

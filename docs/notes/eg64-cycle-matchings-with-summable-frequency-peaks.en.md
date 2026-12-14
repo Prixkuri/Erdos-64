@@ -4,7 +4,7 @@
 
 > Written result. No complete Lean proof is claimed.
 
-Let $S$ be a [matching between two cycles or a chord matching on a Hamilton cycle](eg64-four-rung-cycles-at-low-energy.zh.md), with $E(S)\le Cn^2$ and $n\to\infty$. Choose a sign $s=\pm1$. For fixed $D<\infty$ and $\eta>0$ define
+Let $S$ be a [matching between two cycles or a chord matching on a Hamilton cycle](eg64-four-rung-cycles-at-low-energy.en.md), with $E(S)\le Cn^2$ and $n\to\infty$. Choose a sign $s=\pm1$. For fixed $D<\infty$ and $\eta>0$ define
 $$
  L_n(D,\eta)=\sum_{\substack{(u,v)\ne(0,0),\ \|u+sv\|_n\le D\\
                |\widehat{\mathbf1_S}(u,v)|\ge\eta n}}

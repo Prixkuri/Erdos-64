@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n401) · [资料目录](../library.zh.md#n401) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 外部结果对照及推论。外部验证不计入本仓库的 Lean 范围。
 
 ## 一、平面图论文能排除哪些反例
 

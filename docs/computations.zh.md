@@ -2,11 +2,11 @@
 
 [English](computations.en.md) · [分节目录](index.zh.md) · [资料目录](library.zh.md) · [Lean 范围](lean.zh.md) · [程序与数据](../computations)
 
-归档分开列出明确的图数据、有限分类核查和搜索程序。下列 75 条命令均用公开版文件重放过，只覆盖选列项目。核验通过的实例给出上界，完整闭合的搜索可排除其声明范围内的情形，超时无法排除任何剩余情况。结论若适用于任意阶图，有限分类为何足够还要看对应的数学推导。
+归档分开列出明确的图数据、有限分类核查和搜索程序。下列 85 条命令均用公开版文件重放过，只覆盖选列项目。核验通过的实例给出上界，完整闭合的搜索可排除其声明范围内的情形，超时无法排除任何剩余情况。结论若适用于任意阶图，有限分类为何足够还要看对应的数学推导。
 
 ## 重放选定的计算
 
-从仓库根目录开始，确保命令行可调用 Python 3 和 Node.js。此次重放采用 Python 3.13.5 和 Node.js 24.18.0。这九组命令不需要第三方 Python 模块或 JavaScript 包。请保留 Python 断言。[入口程序](../computations/replay.py)按自身所在目录读取输入，顺序执行各个程序，遇到非零退出码即停止。可以单独选一组缩短核验时间。
+从仓库根目录开始，确保命令行可调用 Python 3 和 Node.js。此次重放采用 Python 3.13.5 和 Node.js 24.18.0。这十组命令不需要第三方 Python 模块或 JavaScript 包。请保留 Python 断言。[入口程序](../computations/replay.py)按自身所在目录读取输入，顺序执行各个程序，遇到非零退出码即停止。可以单独选一组缩短核验时间。
 
 ~~~sh
 python -B computations/replay.py --list
@@ -16,13 +16,13 @@ python -B computations/replay.py all
 
 | 组别 | 命令数 | 复核内容及范围 |
 | --- | ---: | --- |
-| `blocks` | 10 | 五圈回返、三角形分支的 50 个部分图、11,040 个混合粘合配置、六圈小片的 $1,26,12,0$ 个状态，以及 297 个小 theta 链粘合。[短圈](chapters/short-cycles.zh.md) · [小 theta 因子](chapters/factors.zh.md) |
+| `blocks` | 11 | 五圈回返、三角形分支的 50 个部分图、11,040 个混合粘合配置、六圈小片的 $1,26,12,0$ 个状态，297 个小 theta 链粘合，以及[五端口核](notes/eg64-five-port-good-transitions.zh.md)的有根、无根检验。[短圈](chapters/short-cycles.zh.md) · [小 theta 因子](chapters/factors.zh.md) |
 | `constructions` | 6 | 下述三张明确给出的图以及另一底图的模二障碍。[构造上界](chapters/constructions.zh.md) |
 | `covers` | 2 | 分别检查 18 份阿贝尔证书和 6 份幂零覆盖的 theta 文件。这些是覆盖论证所用的特定输入。[覆盖与单值群](chapters/symmetry.zh.md) |
 | `monodromy` | 6 | 二步商的两种核验在 3,817 个子群上分类一致。三步情形的互异标签分支先从 31,127 个格中筛出 178 个，再处理全部 6,165 个标记共轭类。重复标签另行检查。阿贝尔证书见 `covers` 组。[定理与降阶](notes/eg64-class-three-matching-monodromy.zh.md) |
 | `planar` | 5 | 带权平面图、六度点处的三角形配置、直径四**含三角形分支**的证书。后者有 20,932 个状态和 21,781 次存活子状态检查。[平面图](notes/eg64-six-hub-theorem.zh.md) · [直径](notes/diameter-cycles.zh.md) |
-| `cactus` | 9 | 两类标记、仙人掌递归谱、末端圈和 theta 核的有限限制。主检查得到七种圈根记录、十种桥根记录和十四种例外位置记录。[仙人掌论证](notes/eg64-dec10-two-mark-all-cacti.zh.md) · [独立复核](notes/eg64-dec10-recursive-cactus-audit.zh.md) |
-| `chords` | 11 | 弦跨度密度与取等、十二叶测试、投影和局部四圈。跨度计算有 80 种情形、9,276 个转移。[后续结果](chapters/latest.zh.md) |
+| `cactus` | 10 | 两类标记、仙人掌递归谱、末端圈和 theta 核的有限限制。主检查得到七种圈根记录、十种桥根记录和十四种例外位置记录。三臂在分支点的深度奇偶检查得到 2,268、1,162、0 个无序三元组。[仙人掌论证](notes/eg64-dec10-two-mark-all-cacti.zh.md) · [独立复核](notes/eg64-dec10-recursive-cactus-audit.zh.md) |
+| `chords` | 19 | 弦跨度密度与取等、十二叶测试、投影和局部四圈。跨度计算有 80 种情形、9,276 个转移。另有[两个尖锐窗口](notes/eg64-hamiltonian-chord-spans.zh.md)和[至多 26 点的 568 种距离分层](notes/eg64-hamiltonian-short-chord-density.zh.md)。[四组投影约束](notes/eg64-dec10-projection.zh.md)逐行用 Python 与 Node.js 独立核对。[后续结果](chapters/latest.zh.md) |
 | `shores` | 6 | 短两端岸、半径二捷径与叶子因子的独立检查。不限度数的直径四 C 搜索另列于下。[两端岸](notes/eg64-dec10-compact-shore.zh.md) |
 | `local` | 3 | [叶块端路谱](notes/eg64-cut-vertex-leaf-spectra.zh.md)的 263 个可达状态、[两条开路径](notes/eg64-cycle-permutation-rung-obstruction.zh.md)各至 20 点的匹配、[三叶星](notes/eg64-cycle-tripod-shapes.zh.md)的三个最小窗口与三个临界实例。 |
 | `further` | 17 | 至 12 点的标记图检查、长度参数至 11 的短端耳、451 状态的路径宽递推、最后窗口为 28 的双跨度检查及其他局部分类。[路径展开](notes/eg64-cubic-path-expansions.zh.md)对三张图的所有圈长逐项比较两种精确算法。[匹配结果](chapters/matchings.zh.md) |

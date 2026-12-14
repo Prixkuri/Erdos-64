@@ -1,6 +1,6 @@
 # 二点连通扩张图删点后的精确偶圈长
 
-[English catalogue](../library.en.md#n118) · [资料目录](../library.zh.md#n118) · [Lean 范围](../lean.zh.md)
+[English](eg64-even-cycle-lengths-in-expanders-with-deletions.en.md) · [资料目录](../library.zh.md#n118) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

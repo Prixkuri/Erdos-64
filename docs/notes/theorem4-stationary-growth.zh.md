@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n444) · [资料目录](../library.zh.md#n444) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [三种输入下的谱界](../../lean/Erdos64/SpectralGrowth.lean#L565)按实际有向边及组合计数条件表述。它给出非严格下界，具体输入的构造另行核对。
 
 设 $Z$ 是拆点、删边和剥叶后用于谱估计的有限简单图；每点度为二或三。对其**实际有向边**定义零一矩阵 $B_Z$。本节将证明，在[定理 4 的三种情形](../chapters/girth.zh.md#sec-4-3)中都有
 

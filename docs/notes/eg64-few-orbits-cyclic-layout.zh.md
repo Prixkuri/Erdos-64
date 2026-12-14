@@ -1,6 +1,6 @@
 # 有界顶点轨道数反例的环状分解
 
-[English catalogue](../library.en.md#n134) · [资料目录](../library.zh.md#n134) · [Lean 范围](../lean.zh.md)
+[English](eg64-few-orbits-cyclic-layout.en.md) · [资料目录](../library.zh.md#n134) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

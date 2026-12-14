@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n402) · [资料目录](../library.zh.md#n402) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
-> 书面与计算材料，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [端口接到圆周](../../lean/Erdos64/PlanarPortRouting.lean#L421)、[门槛下的三正则拼接](../../lean/Erdos64/PlanarPortSplice.lean#L508)、[带权回返下界](../../lean/Erdos64/PlanarPortCertificate.lean#L347)与[短圈回传](../../lean/Erdos64/PlanarPortSplice.lean#L221)各有独立声明。完整平面嵌入与外部平面三次图输入另计。
 
 以下用 Rehwaldt 预印本中的平面三正则图定理作输入：任一非空有限简单三正则平面图都有长为 $4,8,16,32$ 之一的简单圈。证明需要该定理允许割点和桥。以下推论是纸面推导。[预印本的平面定理](https://aixiv.science/abs/aixiv.261126.000002) · [该定理的手稿与核验范围](planar-and-heg-comparisons.zh.md)
 

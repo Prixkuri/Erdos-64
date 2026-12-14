@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n246) · [资料目录](../library.zh.md#n246) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 设六圈的顶点依次为 $x_0,\ldots,x_5$，外图为 $H$，六条辐边为 $x_it_i$，六个端口互异；以下下标模六。记接回六圈与辐边的图为 $G$。在 open-math-agents 的 H2 中，$H$ 二部，端口颜色交替，端口二度、其余顶点三度。端口间的边只能连对径点，且至多一条。$H$ 内没有二次幂圈，沿一条外路和一条六圈弧也不能形成二次幂圈。归纳给出的是每个合法匹配补全里有一个二次幂圈，匹配与圈都可以变化。[H2 原声明](https://github.com/lefttosolve2/open-math-agents/blob/e49feeddf7464697a80f4ee31e0d65ff17997214/reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.lean#L14-L41)
 

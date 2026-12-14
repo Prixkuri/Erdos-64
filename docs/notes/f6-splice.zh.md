@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n305) · [资料目录](../library.zh.md#n305) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
-> 书面与计算材料，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [610 点底图和 8,862 点计数](../../lean/Erdos64/SpliceCertificate.lean#L142)及[部件检查](../../lean/Erdos64/SpliceCertificate.lean#L207)使用原生计算。把这些输出解释为展开图无所列禁长还需书面投影论证和程序核验。
 
 610 点三正则底图的 574 个顶点使用 $H_{15}$，36 个顶点使用 $H_7$。最终图有 $574\cdot15+36\cdot7=8862$ 个顶点和 13,293 条边，连通且三正则，避开长度为 4、8、16、32、64 的环，因而 $f(6)\le8862$。最短跨部件环长为 65，图中有 128 环。
 

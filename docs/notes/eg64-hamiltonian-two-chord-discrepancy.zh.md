@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n151) · [资料目录](../library.zh.md#n151) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 给圆周 $C_n$ 加一个完美匹配 $F$，将 $F(v)$ 也用作 $v$ 的匹配伙伴。对任意两个圆弧顶点集 $I,J$，记 $e_F(I,J)=|\{v\in I:F(v)\in J\}|$。这一定义按起点计数，允许两弧相交。
 

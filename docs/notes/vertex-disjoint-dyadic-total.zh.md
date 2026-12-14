@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n465) · [资料目录](../library.zh.md#n465) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [避开指定边的总长定理](../../lean/Erdos64/CycleDeletion.lean#L332)给出边不交圈族。本文要求顶点不交且有额外长度控制，按书面论证列出。
 
 **定理。** 存在绝对常数 $C,c>0$、$n_0$ 及固定的二次幂 $Q$。每个 $n\ge n_0$、最小度至少三的有限简单图都含至多 $C\log n$ 条顶点不交的简单环，每条长至多 $C\log n$，其总长为不超过 $C(\log n)^2$ 的二次幂。
 

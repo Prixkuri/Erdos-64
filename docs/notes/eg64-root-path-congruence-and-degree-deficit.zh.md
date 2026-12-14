@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n225) · [资料目录](../library.zh.md#n225) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 写 $g(H;s,t)$ 为有限图中所有简单 $s,t$ 路长之差的最大公约数，只有一种路长时记为零。写 $\Phi(H)=\sum_v\max(3-d_H(v),0)$。以下定理把两个端口处是否容许小公差与整个图的低度点数联系起来。
 

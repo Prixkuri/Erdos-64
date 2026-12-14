@@ -1,8 +1,8 @@
 # 扩张图局部极限中的可调圈弧
 
-[English catalogue](../library.en.md#n124) · [资料目录](../library.zh.md#n124) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-escape-arcs.en.md) · [资料目录](../library.zh.md#n124) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 Lean 验证了[端口增量的最大公因数](../../lean/Erdos64/ExpanderPortIncrements.lean#L25)及[双向逃逸的有限时域条件](../../lean/Erdos64/ExpanderEscapeArcs.lean#L72)。下文三条无限走迹同时避让的表述另按书面论证列出。
 
 设 $X$ 是无穷、连通、度数在 $3$ 与固定常数 $\Delta$ 之间的简单图，且含一个有限简单圈。假定删去任意至多两个顶点后，$X$ 没有非空有限分量。对 $X$ 上的一半概率原地停留的简单随机游走，设存在常数 $A<\infty$、$0<\rho<1$，使转移概率满足 $p_t(u,v)\le A\rho^t$。这些条件适用于阶数趋于无穷的有限三点连通、统一有界度并具有统一正边扩张率的图的连通有根局部极限，条件是所取极限含圈。有限岸及其全部邻点都能移入充分大的有限图，故至多两点的割不能围出有限岸。对称归一化的惰性游走由切格尔不等式有统一谱隙；有界度控制可逆测度之比，有限图的热核估计为 $O(1/n+\rho^t)$，令 $n\to\infty$ 即得所用估计。
 

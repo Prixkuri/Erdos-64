@@ -1,6 +1,6 @@
 # 两个匹配圈在曲面上的四圈与八圈
 
-[English catalogue](../library.en.md#n131) · [资料目录](../library.zh.md#n131) · [Lean 范围](../lean.zh.md)
+[English](eg64-facial-cycle-permutation.en.md) · [资料目录](../library.zh.md#n131) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

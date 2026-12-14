@@ -10,13 +10,17 @@ Does every nonempty finite simple graph of minimum degree at least three contain
 | --- | --- | --- |
 | Selected results and proofs · 早期成果概览 | [Overview](docs/results.en.md) | [阶段成果与证明](docs/results.zh.md) |
 | §§1–6.94 · 14 chapters and supplements · 14 章主文与补充结果 | [Chapter guide](docs/index.en.md) | [分节目录](docs/index.zh.md) |
-| 469 technical notes · 469 份专题材料 | [Catalogue and 117 English translations](docs/library.en.md) | [中文推导与资料目录](docs/library.zh.md) |
+| 469 technical notes · 469 份专题材料 | [Catalogue and 148 English translations](docs/library.en.md) | [469 篇中文全文与证明状态](docs/library.zh.md) |
 | Theorem 4 · 定理 4 | [Detailed proof](docs/theorem-4.en.md) | [完整证明](docs/theorem-4.zh.md) |
 | Edge avoidance, switches and planar completions · 避边、换路与平面补全 | [Structural results](docs/structural-results.en.md) | [结构结果与证明](docs/structural-results.zh.md) |
 | What is proved in Lean · 形式化范围 | [Hypotheses and limits](docs/lean.en.md) | [命题与边界](docs/lean.zh.md) |
 | Correspondence with the text · 正文与 Lean 的忠实性核对 | [Statements, assumptions and gaps](docs/fidelity.en.md) | [逐项核对与 Lean 实际类型](docs/fidelity.zh.md) |
 | 79 selected declarations · 79 条代表性声明 | [Source lines and axioms](docs/declarations.en.md) | [源码与公理依赖](docs/declarations.zh.md) |
 | Constructions and finite searches · 构造与有限搜索 | [Reproduction guide](docs/computations.en.md) | [计算复核指南](docs/computations.zh.md) |
+
+The main chapters and verification guides are bilingual. The [catalogue](docs/library.en.md#lean-notes) distinguishes verified statements, corollaries and partial formalizations. N149–N469 link to the Chinese originals.
+
+主文和复核指南均有中英文版。N001–N148 有完整英译，N149–N469 保留中文全文。[按证明状态查找](docs/library.zh.md#lean-notes)可区分已证主命题、直接推论与部分形式化。
 
 ## Main results and their evidence · 主要结果与核验状态
 

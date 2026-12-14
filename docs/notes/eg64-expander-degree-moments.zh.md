@@ -1,8 +1,8 @@
 # 用度数矩代替扩张图的最大度界
 
-[English catalogue](../library.en.md#n123) · [资料目录](../library.zh.md#n123) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-degree-moments.en.md) · [资料目录](../library.zh.md#n123) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [精确偶长窗口](../../lean/Erdos64/ExpanderDegreeEvenWindow.lean#L40)已形式化。基数扩张下的幂圈推论与较弱的序列条件仍按书面结果列出。
 
 **定理。** 固定 $0<\alpha\le1$、$A<\infty$、$\phi>0$、$\eta>0$ 与正整数 $m_0$。设 $G$ 是二点连通的 $n$ 点有限简单图，最小度至少三，且
 $$

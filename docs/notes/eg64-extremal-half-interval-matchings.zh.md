@@ -1,6 +1,6 @@
 # 半圈附近所有连续段都映成独立集时的八圈打包
 
-[English catalogue](../library.en.md#n130) · [资料目录](../library.zh.md#n130) · [Lean 范围](../lean.zh.md)
+[English](eg64-extremal-half-interval-matchings.en.md) · [资料目录](../library.zh.md#n130) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

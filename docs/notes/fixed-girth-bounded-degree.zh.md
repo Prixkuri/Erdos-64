@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n314) · [资料目录](../library.zh.md#n314) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 主命题是已核验 Lean 定理的直接推论，以下注明特化步骤。 [固定普通围长定理](../../lean/Erdos64/FixedGirthConclusion.lean#L24)允许任意最大度，故也涵盖这里的非空有界度图。本文早期的调长路线并未逐步形式化。
 
 **定理。** 对每个固定整数 $\Delta\ge3$，存在只依赖于 $\Delta$ 的整数 $g_0$。每个有限简单图 $G$ 只要满足
 

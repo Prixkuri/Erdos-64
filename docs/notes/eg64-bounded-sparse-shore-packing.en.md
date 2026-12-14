@@ -14,7 +14,7 @@ The boundary is measured in the original graph $G$. The parameters $M,c,n_0$ can
 
 An earlier linear packing for the same graph class bounds the original boundary by $\varepsilon |S|^{11/12}$. The exponent here drops to $3/4$ with the displayed logarithmic factor, covering in particular all fixed pure powers $3/4<p<11/12$. See [the earlier linear packing](linear-bounded-theta-packing.zh.md).
 
-**Sparse boundary is incompatible with internal expansion.** First record a consequence of the [critical isoperimetric proof](eg64-expander-profile-cycles.zh.md) and the [sparse-cut proof](eg64-expander-sparse-islands.zh.md). Suppose induced subgraphs $H_i=G_i[S_i]$ of a sequence of parent graphs as above have $s_i=|S_i|\to\infty$ and outer boundary $o(s_i)$. They cannot also satisfy
+**Sparse boundary is incompatible with internal expansion.** First record a consequence of the [critical isoperimetric proof](eg64-expander-profile-cycles.en.md) and the [sparse-cut proof](eg64-expander-sparse-islands.en.md). Suppose induced subgraphs $H_i=G_i[S_i]$ of a sequence of parent graphs as above have $s_i=|S_i|\to\infty$ and outer boundary $o(s_i)$. They cannot also satisfy
 $$
  |\partial_{H_i}A|\ge\lambda |A|^{3/4}(\log(2|A|))^b
  \qquad (1\le |A|\le s_i/2)

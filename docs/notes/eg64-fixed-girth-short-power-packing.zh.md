@@ -1,8 +1,10 @@
 # 固定围长下最短幂圈的长度与边不交打包
 
-[English catalogue](../library.en.md#n138) · [资料目录](../library.zh.md#n138) · [Lean 范围](../lean.zh.md)
+[English](eg64-fixed-girth-short-power-packing.en.md) · [资料目录](../library.zh.md#n138) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
+
+**形式化范围。** [固定普通围长下的存在性](../../lean/Erdos64/FixedGirthConclusion.lean#L24)已有 Lean 证明。本篇的长度上界、同长幂圈打包与小 theta 加强依赖书面证明。
 
 以下对数以二为底。写 $s_x=\log(2x)$，$L_x=1+\log s_x$，$F(x)=(s_xL_x)^2$。这里的圈均为简单圈，幂长从四开始。
 

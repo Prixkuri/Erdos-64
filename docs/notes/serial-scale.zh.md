@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n419) · [资料目录](../library.zh.md#n419) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 条件结果、必要条件或方法局限，未声明完整 Lean 证明。
 
 Duran Ballester 于 2026 年公开了一份声称解决 Erdős–Gyárfás 猜想的工作论文。对该稿中编号为 [172] 的论证，可以直接检验它从同余信息到精确环长的那一步。下面只检查这一蕴涵，不假定外围归约能把例子变成最小度 3 的图。[原文与 TeX](https://zenodo.org/records/22019344)
 

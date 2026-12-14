@@ -1,8 +1,10 @@
 # 四个二度点的二部岸：一次投影的精确障碍
 
-[English catalogue](../library.en.md#n140) · [资料目录](../library.zh.md#n140) · [Lean 范围](../lean.zh.md)
+[English](eg64-four-defect-projection-rank.en.md) · [资料目录](../library.zh.md#n140) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
+
+**形式化范围。** [§6.8 的 Lean 降阶定理](../../lean/Erdos64/BipartiteCore.lean#L167)适用于含圈且度数低于三的点至多三个的二部图。下文的五点、单侧六点与保持三正则的加强为书面结果。
 
 设 $H$ 连通、二部，最小度二、最大度三，恰有四个二度点。按两侧度数和相等，若两色部大小为 $a,b$、二度点数为 $r_A,r_B$，则 $3(a-b)=r_A-r_B$。右边为绝对值至多四的偶数，故 $a=b$ 且 $r_A=r_B=2$。以下排除已有四圈的情况。
 

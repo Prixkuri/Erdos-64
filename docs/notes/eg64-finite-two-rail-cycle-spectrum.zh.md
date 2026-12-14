@@ -1,6 +1,6 @@
 # 周期双轨的有限闭合与幂圈
 
-[English catalogue](../library.en.md#n135) · [资料目录](../library.zh.md#n135) · [Lean 范围](../lean.zh.md)
+[English](eg64-finite-two-rail-cycle-spectrum.en.md) · [资料目录](../library.zh.md#n135) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n335) · [资料目录](../library.zh.md#n335) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [投影区间引理](../../lean/Erdos64/ProjectedEvenInterval.lean#L53)使用固定的谱下界、显式阶数与围长条件。这里允许任意固定 $\alpha>\sqrt2$ 的一般版仍是书面推导。
 
 **定理。** 对每个固定的 $\alpha>\sqrt2$，存在常数 $C,K$。若有限简单图 $X$ 有 $n$ 个点，所有度数为 2 或 3，其有向边非回退矩阵 $B_X$ 的谱半径至少为 $\alpha$，且围长 $g\ge C\log_2\log_2 n$，则对充分大的 $n$，区间 $[K\log_2 n,2K\log_2 n]$ 中每个偶整数都是 $X$ 的简单环长。图可不连通。
 

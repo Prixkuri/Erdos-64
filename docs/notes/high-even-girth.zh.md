@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n334) · [资料目录](../library.zh.md#n334) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [定理 4](../../lean/Erdos64/TheoremFour.lean#L10)取 $C=10^6$、$n_0=2^{2^{400}}$。[渐近版](../../lean/Erdos64/TheoremFour.lean#L37)与它是同一结果。文末边不交短 theta 的数量另证。
 
 **定理。** 存在绝对常数 $C,n_0$。若 $G$ 是 $n\ge n_0$ 阶有限简单图，最小度至少为 3，且没有长度不超过 $C\log_2\log_2 n$ 的简单偶环，则 $G$ 有二次幂长简单环。允许三角形在任意高次点相交。
 

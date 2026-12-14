@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n364) · [资料目录](../library.zh.md#n364) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 给定邻点二分等前提，[双色回返](../../lean/Erdos64/EvenReturns.lean#L40)和[两端分开的回返](../../lean/Erdos64/SeparatedReturns.lean#L127)已有证明。从原图取得前提、附加匹配及加强计数仍按书面论证处理。
 
 设非空有限简单图中存在最小度至少三的 Erdős–Gyárfás 反例，取阶数最小的一张 $G$。设 $x$ 命中 $G$ 的全部奇环。由[定理 6.8–6.9](../chapters/separators.zh.md#sec-6-9)，$H=G-x$ 的两个色类 $U,W$ 各有 $t$ 点。记
 

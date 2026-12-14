@@ -1,6 +1,6 @@
 # Hamilton 圈上有限种长弦的局部限制
 
-[English catalogue](../library.en.md#n147) · [资料目录](../library.zh.md#n147) · [Lean 范围](../lean.zh.md)
+[English](eg64-hamiltonian-finitely-many-spans.en.md) · [资料目录](../library.zh.md#n147) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

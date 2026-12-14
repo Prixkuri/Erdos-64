@@ -2,7 +2,7 @@
 
 [中文原文](eg64-even-cycle-chord-span-entropy.zh.md) · [Catalogue](../library.en.md#n117) · [Lean scope](../lean.en.md)
 
-> Written result. No complete Lean proof is claimed.
+> Written and computational evidence. No complete Lean proof is claimed.
 
 Let $C_i$ be even cycles of lengths $n_i\to\infty$ in finite simple graphs. At every vertex of $C_i$ except $o(n_i)$ vertices select one incident chord. The same chord may be selected at both ends, and a vertex may be the target of several selections. On each cycle count spans by their starting vertices among the vertices making selections. List the frequencies in nonincreasing order $p_{i1},p_{i2},\ldots$, padding with zeros. The same rank can correspond to entirely different spans on different cycles.
 
@@ -16,13 +16,15 @@ $$H_i=\sum_{j:p_{ij}>0}p_{ij}\log(1/p_{ij})$$
 
 must tend to infinity. This holds for every allowed choice. In particular, if arbitrarily large cubic Hamiltonian counterexamples exist, the span entropy of the complementary matching must tend to infinity for every choice of Hamiltonian cycle.
 
+The numerical tightness result used below relies on a finite check of distance layers on at most 26 vertices. The entropy argument itself is written.
+
 For the entropy corollary use $p_{ij}\le1/j$, so $\sum_{j>J}p_{ij}\le H_i/\log(J+1)$. An infinite subsequence with uniformly bounded entropy would satisfy the tail condition. This condition also allows unbounded entropy.
 
 ## Placing displacements of each rank on the same limiting system of tracks
 
 Suppose a sequence has no power cycle. Pass to a subsequence on which each $p_{ij}$ tends to $p_j$. The tail condition and vanishing proportion of omissions give $\sum_jp_j=1$. Retain all ranks with $p_j>0$. For each such $j$ its span $a_{ij}$ eventually exists. Pass to a diagonal subsequence on which each such span either stabilizes at an integer or tends to infinity. Call these finite and divergent displacements, respectively.
 
-If all retained ranks have finite displacement, given $\varepsilon>0$ choose finitely many retained ranks of total mass greater than $1-\varepsilon/2$. Their stabilized spans have a common numerical bound. Thus all but fewer than $\varepsilon n_i$ vertices have a selected chord of span at most that bound. By the [numerical tightness theorem for shortest chords](eg64-even-cycle-tight-numeric-spans.zh.md), the selected chords and the even cycle already contain a power cycle. Hence assume some retained displacement diverges.
+If all retained ranks have finite displacement, given $\varepsilon>0$ choose finitely many retained ranks of total mass greater than $1-\varepsilon/2$. Their stabilized spans have a common numerical bound. Thus all but fewer than $\varepsilon n_i$ vertices have a selected chord of span at most that bound. By the [numerical tightness theorem for shortest chords](eg64-even-cycle-tight-numeric-spans.en.md), the selected chords and the even cycle already contain a power cycle. Hence assume some retained displacement diverges.
 
 Use as formal centers all finite integer combinations of the directed displacements $\pm a_{ij}$ of retained ranks, including zero. This is a countable set and every fixed expression is defined in all sufficiently late graphs. In earlier graphs temporarily fill in absent ranks by zero displacement, which does not change the limit of any fixed finite group of coordinates. Pass to a further diagonal subsequence on which the difference of any two formal centers modulo $n_i$ either stabilizes at a fixed signed integer or has cyclic distance tending to infinity. Centers differing by a stable integer belong to a common track. Each track has the usual integer coordinates and edges between consecutive integers. Align the formal centers of the track according to their stable differences. Fixed finite windows in finitely many distinct tracks are vertex-disjoint in all sufficiently late graphs. A chord of finite displacement stays on its track. A divergent one leads to another track.
 
@@ -32,7 +34,7 @@ The joint distribution is invariant under simultaneous integer shifts on all tra
 
 ## Only two tracks covering one another can remain
 
-Apply the [two local constructions for a fixed number of types](eg64-even-cycle-span-cover.zh.md). We explain why they still apply to countably many ranks.
+Apply the [two local constructions for a fixed number of types](eg64-even-cycle-span-cover.en.md). We explain why they still apply to countably many ranks.
 
 Suppose a track has both a chord on itself and an edge to another track. Let $g$ be the greatest common divisor of the savings obtained by same-track chords on finite intervals. Each such chord has finite integer length, and finitely many positive savings suffice to witness $g$. The proof about residues at the ends uses only an inclusion-minimal chord, the length formula for two crossing chords and the fact that every vertex is incident to a chord. These hypotheses also hold for unbounded finite integer spans. Specifically, for $g=4$ every same-track chord has an interior vertex with no same-track chord. For $4\mid g$ and $g>4$, a position specified by $g$ inside a minimal chord cannot have a same-track chord. In either case choose a definite external displacement label at this position. For $4\nmid g$ we may close at any external edge. If an edge was chosen by its opposite end, record its symbol at the formal center coordinate of that end. The selected witnesses and the two end patterns require only finitely many choices and thus have positive asymptotic frequencies. The same directed label yields exactly the same displacement in a given finite graph. Take the first suitable right endpoint beyond $T/2+\sqrt T$. The required interior saving tends to infinity and is $o(T)$. We can still select enough copies of each witness in separated subintervals to close at the exact power length $T$.
 

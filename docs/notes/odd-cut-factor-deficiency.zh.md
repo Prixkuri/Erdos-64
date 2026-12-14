@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n371) · [资料目录](../library.zh.md#n371) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [奇圈打包](../../lean/Erdos64/FactorTutteBarrier.lean#L1444)已证。本文新增的超度、边割及等号估计另证。
 
 设 $G$ 是按顶点数最小的 Erdős–Gyárfás 反例。记 $p$ 为最大度至多二的生成子图中，路径分量最少时的条数，孤点也算一条路径。记 $\sigma=\sum_{v\in V(G)}(d_G(v)-3)$。则 $3p\le\sigma$。当 $p>0$ 时，存在至少 $2p+2$ 个顶点不交、彼此无边相连的连通诱导子图，每个都含奇环，且其中至少
 $$

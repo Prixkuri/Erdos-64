@@ -2,7 +2,7 @@
 
 [中文](computations.zh.md) · [Contents](index.en.md) · [Catalogue](library.en.md) · [Lean scope](lean.en.md) · [Programs and data](../computations)
 
-The archive separates explicit graph data, finite case checks, and search programs. The 75 commands below were replayed from the public files. They are a selection. A verified example gives an upper bound, a closed search excludes a stated set of cases, and a search that runs out of time gives no exclusion. The linked arguments explain why the finite cases suffice when a claim covers graphs of unbounded order.
+The archive separates explicit graph data, finite case checks, and search programs. The 85 commands below were replayed from the public files. They are a selection. A verified example gives an upper bound, a closed search excludes a stated set of cases, and a search that runs out of time gives no exclusion. The linked arguments explain why the finite cases suffice when a claim covers graphs of unbounded order.
 
 ## Replaying the selected checks
 
@@ -16,13 +16,13 @@ python -B computations/replay.py all
 
 | Suite | Commands | Selected observations and limits |
 | --- | ---: | --- |
-| `blocks` | 10 | Pentagon returns, 50 triangle cases, 11,040 mixed gluings, hexagon patch counts $1,26,12,0$, and 297 small-theta chain gluings. [Short cycle arguments](chapters/short-cycles.en.md) · [Theta factors](chapters/factors.en.md) |
+| `blocks` | 11 | Pentagon returns, 50 triangle cases, 11,040 mixed gluings, hexagon patch counts $1,26,12,0$, 297 small-theta chain gluings, and rooted and unrooted [five-port kernels](notes/eg64-five-port-good-transitions.en.md). [Short cycle arguments](chapters/short-cycles.en.md) · [Theta factors](chapters/factors.en.md) |
 | `constructions` | 6 | The three explicit graphs below and a mod-two obstruction for a different base. [Bounds](chapters/constructions.en.md) |
 | `covers` | 2 | Check 18 abelian certificate files and six nilpotent theta files. These are fixed inputs to the covering arguments. [Covers and monodromy](chapters/symmetry.en.md) |
 | `monodromy` | 6 | Two class-two checks agree on 3,817 subgroups. For distinct class-three labels, the first pass leaves 178 of 31,127 lattices and the next resolves all 6,165 marked classes. The repeated-label branch has separate checks. Use `covers` for the abelian certificates. [Statement and reductions](notes/eg64-class-three-matching-monodromy.en.md) |
 | `planar` | 5 | Weighted plane graphs, triangle configurations at a degree-six vertex, and the diameter-four **triangle branch** certificate with 20,932 states and 21,781 surviving child checks. [Planar theorem](notes/eg64-six-hub-theorem.zh.md) · [Diameter](notes/diameter-cycles.en.md) |
-| `cactus` | 9 | Two types of marks, recursive cactus records, terminal cycles and finite restrictions on theta cores. The main check gives seven rooted cycle records, ten bridge records and fourteen exceptional site records. [Cactus argument](notes/eg64-dec10-two-mark-all-cacti.en.md) · [Independent checks](notes/eg64-dec10-recursive-cactus-audit.en.md) |
-| `chords` | 11 | Chord span densities and equality cases, a twelve-leaf test, projection checks and local squares. The span computation uses 80 cases and 9,276 transitions. [Later results](chapters/latest.en.md) |
+| `cactus` | 10 | Two types of marks, recursive cactus records, terminal cycles and finite restrictions on theta cores. The main check gives seven rooted cycle records, ten bridge records and fourteen exceptional site records. The branch-depth parity counts for unordered triples are 2,268, 1,162 and 0. [Cactus argument](notes/eg64-dec10-two-mark-all-cacti.en.md) · [Independent checks](notes/eg64-dec10-recursive-cactus-audit.en.md) |
+| `chords` | 19 | Chord span densities and equality cases, a twelve-leaf test, projection checks and local squares. The span computation uses 80 cases and 9,276 transitions. Further checks cover [two sharp window sizes](notes/eg64-hamiltonian-chord-spans.en.md) and [568 layer profiles up to order 26](notes/eg64-hamiltonian-short-chord-density.zh.md). Python and Node.js independently check each of the [four projection cases](notes/eg64-dec10-projection.en.md). [Later results](chapters/latest.en.md) |
 | `shores` | 6 | Independent tests of short two-terminal shores, radius-two shortcuts and leaf factors. The unrestricted diameter-four C search is separate below. [Two-terminal shores](notes/eg64-dec10-compact-shore.en.md) |
 | `local` | 3 | All 263 reachable states for [leaf block spectra](notes/eg64-cut-vertex-leaf-spectra.en.md), matchings on [two open paths](notes/eg64-cycle-permutation-rung-obstruction.en.md) of up to 20 vertices each, and three sharp windows with three examples for [tripods](notes/eg64-cycle-tripod-shapes.en.md). |
 | `further` | 17 | A marked-graph check through order 12, short terminal ears through 11, a 451-state pathwidth recurrence, a two-span window ending at 28, and further small cases. [Path expansions](notes/eg64-cubic-path-expansions.en.md) compare two exact calculations at all lengths for three inputs. [Matching results](chapters/matchings.en.md) |

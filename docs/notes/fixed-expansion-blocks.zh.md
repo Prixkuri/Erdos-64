@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n311) · [资料目录](../library.zh.md#n311) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 主命题是已核验 Lean 定理的直接推论，以下注明特化步骤。 在[对数等周轮廓定理](../../lean/Erdos64/ExpanderProfilePowerCycles.lean#L108)中取指数零。外邻点数下界直接给出同样的出边数下界。该声明不覆盖文末随全图阶数衰减的扩张率。
 
 **定理。** 任给固定整数 $\Delta\ge3$ 和实数 $\eta>0$，存在 $n_0(\Delta,\eta)$。若有限简单图 $H$ 有 $m\ge n_0$ 个点、二点连通、$3\le\delta(H)\le\Delta(H)\le\Delta$，且每个 $1\le |X|\le m/2$ 的点集在外面至少有 $\eta |X|$ 个邻点，则 $H$ 有二次幂长简单环。
 

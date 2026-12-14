@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n214) · [资料目录](../library.zh.md#n214) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面结果，未声明完整 Lean 证明。 [短圈打包](../../lean/Erdos64/FixedGirthConclusion.lean#L31)仅提供统一常数。置换多项式部分另证。
 
 两条点不交的圈各长奇素数 $p$，按 $\mathbb F_p$ 编号，底圈边为相邻下标之对。置换 $\pi$ 将蓝点 $x$ 匹配到红点 $\pi(x)$。下文的多项式系数可随 $p$ 任意变化。
 

@@ -1,8 +1,8 @@
 # 二点连通扩张图中的精确偶圈长
 
-[English catalogue](../library.en.md#n125) · [资料目录](../library.zh.md#n125) · [Lean 范围](../lean.zh.md)
+[English](eg64-expander-exact-cycles.en.md) · [资料目录](../library.zh.md#n125) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [精确偶长区间定理](../../lean/Erdos64/ExpanderEvenWindow.lean#L52)已形式化，保留短圈密度假设。末节的割点数与小叶块推论为书面证明。
 
 **定理。** 固定最大度界 $D$、边扩张率 $h>0$、正数 $\eta$ 和整数 $m_0$。设 $G$ 是 $n$ 点有限简单二点连通图，$3\le\delta(G)\le\Delta(G)\le D$，每个至多含半图顶点的点集 $U$ 有至少 $h|U|$ 条出边。若至少 $\eta n$ 个顶点位于长度不超过 $m_0$ 的圈上，则存在只依赖四个参数的常数 $C,c>0$，使充分大的 $n$ 所对应的区间
 $$

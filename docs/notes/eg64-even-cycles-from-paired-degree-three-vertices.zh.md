@@ -1,6 +1,6 @@
 # 从相邻三度点得到许多靠近二次幂的偶圈
 
-[English catalogue](../library.en.md#n121) · [资料目录](../library.zh.md#n121) · [Lean 范围](../lean.zh.md)
+[English](eg64-even-cycles-from-paired-degree-three-vertices.en.md) · [资料目录](../library.zh.md#n121) · [Lean 范围](../lean.zh.md)
 
 > 书面结果，未声明完整 Lean 证明。
 

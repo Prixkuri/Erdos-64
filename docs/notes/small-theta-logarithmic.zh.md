@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n431) · [资料目录](../library.zh.md#n431) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 核心命题已有 Lean 证明。文中推广须逐项核对。 [上界](../../lean/Erdos64/SmallThetaBranching.lean#L2313)及[对数下界族](../../lean/Erdos64/SmallThetaLower.lean#L834)均已证。下界是无穷多部件数上的存在性，不是对每个部件数都成立。
 
 取 $m\ge1$ 份两两点不交的 $\Theta(1,2,4)$，在其全部二度点上任添一个完美匹配，所得图简单。它含一条长度至多 $48(\lceil\log_2(m+1)\rceil+1)$ 的二次幂长简单环。原图含有这样的子图就足够。定理允许匹配边接在同一部件或反复连接同一对部件。对无限多个 $m$，有实例的最短二次幂环长至少是常数乘 $\log m$。
 

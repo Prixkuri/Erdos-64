@@ -1,8 +1,8 @@
 # 偶圈上最短弦跨度的紧性
 
-[English catalogue](../library.en.md#n120) · [资料目录](../library.zh.md#n120) · [Lean 范围](../lean.zh.md)
+[English](eg64-even-cycle-tight-numeric-spans.en.md) · [资料目录](../library.zh.md#n120) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。
 
 设 $C_i$ 是有限简单图 $G_i$ 中一个长为 $n_i$ 的偶圈，$n_i\to\infty$。对 $v\in V(C_i)$，令 $\sigma_i(v)$ 是从 $v$ 出发的弦在 $C_i$ 上的最小跨度。弦的另一端须在 $C_i$ 上；没有弦时记 $\sigma_i(v)=\infty$。
 

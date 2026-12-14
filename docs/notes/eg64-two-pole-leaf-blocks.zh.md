@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n288) · [资料目录](../library.zh.md#n288) · [Lean 范围](../lean.zh.md)
 
-> 书面结果，未声明完整 Lean 证明。
+> 部分形式化。仅下列对应声明受 Lean 保证。 [割点定理](../../lean/Erdos64/NearDyadicShore.lean#L797)保证删点后恰有两个等阶分量并在各侧给出近幂长奇圈。其余叶块结构和二极点构造另证。
 
 设 $\mathcal P=\{2^k:k\ge2\}$。以下图均为有限简单图，路径和圈均为简单路径和简单圈，长度按边数计。称最小度至少三且无 $\mathcal P$ 中长度的圈的图为反例。若一个反例的顶点数在一切反例中最小，称它为最小阶反例。
 

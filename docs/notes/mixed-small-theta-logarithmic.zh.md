@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n362) · [资料目录](../library.zh.md#n362) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
-> 书面与计算材料，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。 混合类型的[存在性](../../lean/Erdos64/SmallThetaQuotient.lean#L830)已有形式化证明。[对数长界](../../lean/Erdos64/SmallThetaBranching.lean#L2313)的 Lean 版本只处理纯 $(1,2,4)$ 型，未覆盖本文混合型的数值上界。
 
 设非空的 $m$ 份点不交部件分别是 $\Theta(1,2,4),\Theta(1,2,5),\Theta(2,3,3)$。其全部二度接口上有一份外边完美匹配。若收缩部件所得商图简单，则原图有二次幂长简单环，长度至多
 $$

@@ -17,6 +17,7 @@ SUITES = {
         'verify_three_ordinary_hexagons.py',
         'verify_small_theta_chains.py',
         'verify_theta_log_routes.py',
+        'verify_five_port_kernels.py',
     ],
     'constructions': [
         'verify_erdos64_370.py',
@@ -57,6 +58,7 @@ SUITES = {
         'verify_dec10_short_theta.py',
         'verify_dec10_theta_shallow_branches.py',
         'verify_dec10_short_theta_compressed.py',
+        'verify_dec10_theta_pole_windows.py',
     ],
     'chords': [
         'verify_dec10_span_density.py',
@@ -70,6 +72,14 @@ SUITES = {
         'verify_dec10_projection.py 4',
         'crosscheck_dec10_projection.mjs 4',
         'verify_dec10_local_squares.py',
+        'verify_hamiltonian_chord_windows.mjs',
+        'verify_two_port_distance_layers.py',
+        'verify_dec10_projection.py 3 3,4,8,16',
+        'crosscheck_dec10_projection.mjs 3 3,4,8,16',
+        'verify_dec10_projection.py 3 4,6,8,16',
+        'crosscheck_dec10_projection.mjs 3 4,6,8,16',
+        'verify_dec10_projection.py 3 4,7,8,16',
+        'crosscheck_dec10_projection.mjs 3 4,7,8,16',
     ],
     'shores': [
         'verify_dec10_compact_shore.py 1 2 3 4 5 6',

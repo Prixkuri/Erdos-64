@@ -2,7 +2,7 @@
 
 [English catalogue](../library.en.md#n414) · [资料目录](../library.zh.md#n414) · [Lean 范围](../lean.zh.md) · [计算目录](../../computations)
 
-> 书面与计算材料，未声明完整 Lean 证明。
+> 书面与计算材料，未声明完整 Lean 证明。 [双重覆盖程序](../../lean/Erdos64/TriangleHexagons.lean#L76)要求更强假设，不能代替这里的一重覆盖分类。此处使用独立程序。
 
 **局部定理。** 设 $G$ 是没有四环、八环、十六环的有限简单三正则图，每条边属于一个简单六环。给定一个三角形，所有使用其边的六环的并恰为下列两种诱导子图之一。
 
