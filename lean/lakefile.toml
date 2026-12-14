@@ -8,3 +8,7 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "Erdos64"
+
+[[lean_lib]]
+name = "JordanCurveTheorem"
+srcDir = "vendor/jordan"

@@ -276,6 +276,97 @@ theorem independentIncidenceHom_injective {G : SimpleGraph V} {I : Set V}
     exact (hdisj s.val s.property (h ▸ i.property)).elim
   · exact congrArg Sum.inr (Subtype.ext h)
 
+/-- The candidate budget for disjoint carrier and midpoint sets in an
+order-minimal counterexample. A midpoint contributes one unit at cross
+degree two and two units at cross degree at least three. -/
+theorem crossing_degree_budget [Fintype V] {G : SimpleGraph V}
+    (m : IsOrderMinimalCounterexample G) (A B : Set V) (sep : Disjoint A B)
+    (inh : A.Nonempty) (hmin : ∀ b : B, 2 ≤ (G.neighborSet b.val ∩ A).ncard) :
+    2 * B.ncard ≤ 2 * (A.ncard - 1) +
+      {b ∈ B | (G.neighborSet b ∩ A).ncard = 2}.ncard := by
+  classical
+  let H := independentIncidence G B A
+  let f := independentIncidenceHom G B A
+  have inj : Function.Injective f := Sum.elim_injective.mpr
+    ⟨Subtype.val_injective,Subtype.val_injective,
+      fun a b eq => Set.disjoint_left.mp sep a.property (eq ▸ b.property)⟩
+  have no : ¬ HasPowerCycle H := by
+    rintro ⟨k,hk,x,p,hp,len⟩
+    exact m.2.1 ⟨k,hk,f x,p.map f,hp.map inj,by simpa using len⟩
+  have right (b c : B) : ¬ H.Adj (.inr b) (.inr c) := id
+  have deg (b : B) : H.degree (.inr b) = (G.neighborSet b.val ∩ A).ncard := by
+    let e : (G.neighborSet b.val ∩ A : Set V) ≃ H.neighborSet (.inr b) :=
+      { toFun := fun a => ⟨.inl ⟨a.val,a.property.2⟩,a.property.1⟩
+        invFun := fun ⟨v,h⟩ =>
+          match v with
+          | .inl a => ⟨a.val,h,a.property⟩
+          | .inr _ => h.elim
+        left_inv := fun _ => rfl
+        right_inv := by rintro ⟨(a|b),h⟩; exact rfl; exact h.elim }
+    rw [← H.card_neighborSet_eq_degree, ← Fintype.card_congr e, ← Nat.card_eq_fintype_card]
+    rfl
+  have count :
+      (Finset.univ.filter (fun b : B => H.degree (.inr b) = 2)).card =
+        {b ∈ B | (G.neighborSet b ∩ A).ncard = 2}.ncard := by
+    let e : {b : B // H.degree (.inr b) = 2} ≃
+        {b : V // b ∈ B ∧ (G.neighborSet b ∩ A).ncard = 2} :=
+      { toFun := fun b => ⟨b.val.val,b.val.property,(deg b.val).symm.trans b.property⟩
+        invFun := fun b => ⟨⟨b.val,b.property.1⟩,(deg ⟨b.val,b.property.1⟩).trans b.property.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    rw [← Fintype.card_subtype,← Nat.card_eq_fintype_card]
+    exact Nat.card_congr e
+  by_contra! violation
+  have strict : 2 * (Fintype.card A - 1) +
+      (Finset.univ.filter (fun b : B => H.degree (.inr b) = 2)).card < 2 * Fintype.card B := by
+    rw [count,← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card]
+    exact violation
+  obtain ⟨a,ha⟩ := inh
+  obtain ⟨X,inst,J,hX,noJ,minJ,small,_⟩ :=
+    bounded_graph_of_bipartite_min_degree_two H ⟨a,ha⟩ right
+      (fun b => (deg b).symm ▸ hmin b) strict no
+  letI := inst
+  have card := Nat.card_le_card_of_injective f inj
+  rw [Nat.card_sum] at card
+  change A.ncard + B.ncard ≤ Nat.card V at card
+  change Nat.card X ≤ 2 * A.ncard - 1 at small
+  have enough : A.ncard ≤ B.ncard := by
+    have pos : 0 < A.ncard := (Set.ncard_pos (s := A)).mpr ⟨a,ha⟩
+    omega
+  exact noJ (m.2.2.2 X J hX minJ (by omega))
+
+/-- The sum of the two neighbor-count indicators in §6.10, written as
+the sum of their support sizes. -/
+theorem crossing_neighbor_budget [Fintype V] {G : SimpleGraph V}
+    (m : IsOrderMinimalCounterexample G) (A : Set V) (nonempty : A.Nonempty) :
+    {w ∈ Aᶜ | 2 ≤ (G.neighborSet w ∩ A).ncard}.ncard +
+      {w ∈ Aᶜ | 3 ≤ (G.neighborSet w ∩ A).ncard}.ncard ≤ 2 * A.ncard - 2 := by
+  let B := {w ∈ Aᶜ | 2 ≤ (G.neighborSet w ∩ A).ncard}
+  let C := {w ∈ Aᶜ | 3 ≤ (G.neighborSet w ∩ A).ncard}
+  let D := {w ∈ B | (G.neighborSet w ∩ A).ncard = 2}
+  have sep : Disjoint A B := Set.disjoint_left.mpr fun _ ha hb => hb.1 ha
+  have bound := crossing_degree_budget m A B sep nonempty (fun b => b.property.2)
+  change 2 * B.ncard ≤ 2 * (A.ncard - 1) + D.ncard at bound
+  have parts : D ∪ C = B := by
+    ext v
+    constructor
+    · rintro (h|h)
+      · exact h.1
+      · exact ⟨h.1, (by decide : 2 ≤ 3).trans h.2⟩
+    · intro h
+      by_cases eq : (G.neighborSet v ∩ A).ncard = 2
+      · exact Or.inl ⟨h,eq⟩
+      · have atLeast := h.2
+        exact Or.inr ⟨h.1,by omega⟩
+  have disjoint : Disjoint D C := Set.disjoint_left.mpr fun v hd hc => by
+    have two := hd.2
+    have three := hc.2
+    omega
+  have count := Set.ncard_union_eq disjoint
+  rw [parts] at count
+  change B.ncard + C.ncard ≤ 2 * A.ncard - 2
+  omega
+
 theorem tight_independent_incidence_data [Fintype V] {G : SimpleGraph V}
     (hG : IsOrderMinimalCounterexample G) {I : Set V} (hI : G.IsIndepSet I)
     (hcard : (⋃ v ∈ I, G.neighborSet v).ncard = I.ncard + 1)

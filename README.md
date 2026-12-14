@@ -1,55 +1,65 @@
 # Erdős-64
 
-The Erdős–Gyárfás conjecture asks whether every nonempty finite simple graph of minimum degree at least three contains a simple cycle of length exactly $2^k$ for some $k\ge2$. The general problem remains open. This repository collects results under additional hypotheses, restrictions on a possible counterexample, and Lean proofs of the results identified below. [Problem 64](https://www.erdosproblems.com/64)
+**Research archive · 研究归档** · [Erdős Problem 64](https://www.erdosproblems.com/64) · [English contents](docs/index.en.md) · [中文目录](docs/index.zh.md)
 
-| Results and proofs | English | 中文 |
+Does every nonempty finite simple graph of minimum degree at least three contain a **simple cycle of length $2^k$** for some integer $k\ge2$? This archive collects partial results on the Erdős–Gyárfás conjecture. **The general question is not settled by this work.** The research project has ended.
+
+每个最小度至少三的非空有限简单图，是否都有一条长度恰为 $2^k$、$k\ge2$ 的**简单圈**？这里归档 Erdős–Gyárfás 猜想的阶段成果。**本项目未解决一般猜想，也未构造反例。** 项目研究已结束。
+
+| What to read · 阅读入口 | English | 中文 |
 | --- | --- | --- |
-| Stage results, with the hypotheses and proof status of each family | [Results](docs/results.en.md) | [阶段成果与证明](docs/results.zh.md) |
-| Theorem 4, from the even-girth hypothesis to a cycle in the original graph | [Proof](docs/theorem-4.en.md) | [定理 4 详证](docs/theorem-4.zh.md) |
-| Edge avoidance, pentagon switches, six-port reconnection and planar completions | [Results and proofs](docs/structural-results.en.md) | [结构结果与证明](docs/structural-results.zh.md) |
+| Selected results and proofs · 早期成果概览 | [Overview](docs/results.en.md) | [阶段成果与证明](docs/results.zh.md) |
+| §§1–6.94 · 14 chapters and supplements · 14 章主文与补充结果 | [Chapter guide](docs/index.en.md) | [分节目录](docs/index.zh.md) |
+| 469 technical notes · 469 份专题材料 | [Catalogue and 117 English translations](docs/library.en.md) | [中文推导与资料目录](docs/library.zh.md) |
+| Theorem 4 · 定理 4 | [Detailed proof](docs/theorem-4.en.md) | [完整证明](docs/theorem-4.zh.md) |
+| Edge avoidance, switches and planar completions · 避边、换路与平面补全 | [Structural results](docs/structural-results.en.md) | [结构结果与证明](docs/structural-results.zh.md) |
+| What is proved in Lean · 形式化范围 | [Hypotheses and limits](docs/lean.en.md) | [命题与边界](docs/lean.zh.md) |
+| Correspondence with the text · 正文与 Lean 的忠实性核对 | [Statements, assumptions and gaps](docs/fidelity.en.md) | [逐项核对与 Lean 实际类型](docs/fidelity.zh.md) |
+| 79 selected declarations · 79 条代表性声明 | [Source lines and axioms](docs/declarations.en.md) | [源码与公理依赖](docs/declarations.zh.md) |
+| Constructions and finite searches · 构造与有限搜索 | [Reproduction guide](docs/computations.en.md) | [计算复核指南](docs/computations.zh.md) |
 
-## 形式化验证范围
+## Main results and their evidence · 主要结果与核验状态
 
-原猜想仍然开放。定理 4 已在 Lean 中从原图假设推出幂长简单圈。§4.5 已证明存在与图的阶数、最大度均无关的**普通围长**门槛，并证明反例必有线性多个顶点不交的有界长圈。§6.8 的二部降阶、§6.11 的小岸结论、§6.13 避开指定边的圈族**总长**定理，以及 §6.14 的度数下界也有完整的 Lean 声明。
+A counterexample would have minimum degree at least three and no power-of-two cycle. Unless a class is specified, minimum order refers to **all** such graphs. Each proof status applies only to the statement indicated. The [full scope table](docs/lean.en.md) gives the quantifiers and separates additional written conclusions.
 
-§4.6 将门槛加强为固定的**偶围长**，即允许短奇圈。这项加强和线性个小 theta 的打包目前有书面证明，Lean 已覆盖拆点、打包归约及部分仙人掌引理。§§1–3 的五环和六环分类、§4.8 的删点归约，以及 §§6.9–6.10、6.12、6.15–6.16 的进一步结论均为部分形式化。§5 的 370 点图已验证三正则性及一个 64 圈，完整禁长与构造上界另有计算和书面论证。11 月 29 日的分隔集、匹配和端口结果也按书面证明列出。各项假设与其余结论见[中文阶段成果](docs/results.zh.md)。
+下表中的反例指最小度至少三且没有幂长简单圈的图。除非明确限定图类，最小阶均在**全部**此类反例中取。证明状态只适用于对应命题，具体假设及未形式化的加强见[完整对照表](docs/lean.zh.md)。
 
-## Results proved in Lean
-
-Section numbers refer to the stage results. A counterexample is a graph satisfying the degree condition and containing no power-of-two cycle. Where minimum order is required, the comparison is with counterexamples of **all** orders in the stated graph class.
-
-| Result | What the declaration proves |
-| --- | --- |
-| Theorem 4 · high **even** girth | For $n\ge 2^{2^{400}}$, excluding every even cycle of length at most $10^6\log_2\log_2 n$ forces a power-of-two simple cycle in the input graph. No maximum-degree bound is imposed. [Declaration](lean/Erdos64/TheoremFour.lean) · [Exact hypotheses](lean/Erdos64/HighEvenGirth.lean) |
-| §4.5 · fixed **ordinary** girth | An absolute girth threshold suffices, with no maximum-degree or order restriction. Every $n$-vertex counterexample contains at least $cn$ pairwise vertex-disjoint cycles of length at most an absolute $L$. In that same packing, at most as many cycles are odd as there are vertices in any set meeting all odd cycles. [Reader-facing statement](lean/checks/section45/Paper45.lean) · [Proof](lean/Erdos64/FixedGirthConclusion.lean) |
-| §6.8 · bipartite reduction | A bipartite graph containing a cycle and having at most three vertices of degree below three either contains a power-of-two cycle or yields a smaller counterexample. Consequences for a minimum-order counterexample include strict neighborhood expansion for nonempty independent sets and an odd cycle after edge deletion. [Declarations](lean/Erdos64/BipartiteCore.lean) |
-| §6.11 · small shores | Under the size and low-degree hypotheses, a small shore in a minimum-order counterexample contains an odd cycle of length $P+1$ or $P+3$ for a power of two $P$. The cut-vertex and two-port block consequences are also formalized. [Declarations](lean/Erdos64/NearDyadicShore.lean) |
-| §6.13 · total length avoiding one edge | In a connected graph of minimum degree at least three, fix an edge and a power of two $P$ with $P<r\le2P$, where $r$ is the cycle rank. There is a family of edge-disjoint simple cycles avoiding the edge, of **total** length $P$ or $2P$. There can be more than one cycle. [Declaration](lean/Erdos64/CycleDeletion.lean) |
-| §6.14 · degree of an odd-cycle transversal vertex | In a minimum-order counterexample where every odd cycle passes through $x$, the degree of $x$ is at least ten if all other vertices have degree three, and at least eleven if exactly one other vertex has degree above three. [Declaration](lean/Erdos64/ApexBlockReduction.lean) |
-
-## Partial formalizations and written results
-
-| Result | Checked in this repository | Remaining written argument |
+| Section | English | 中文 |
 | --- | --- | --- |
-| §§1–3 · shortest cycles, pentagons, hexagons | Local path and length lemmas and selected finite return, cluster and gluing classifications. [Local lemmas](lean/Erdos64/Stage.lean) · [Pentagons](lean/Erdos64/PentagonReturns.lean) · [Hexagons](lean/Erdos64/TriangleHexagons.lean) | The complete graph-class theorems and some lifting and classification steps. |
-| §4.5 · auxiliary target-length construction | The assembled ring realizes each target satisfying the midpoint, width and residue conditions. [Target window](lean/checks/section45/Paper45.lean) | Constructing such a ring for each prescribed target under the weaker expansion hypotheses of Proposition 5.1. The two §4.5 headline results above are complete. |
-| §§4.6–4.7 · bounded-size theta graphs and adjustable short cycles | Extracting an even cycle from a theta, packing from a hitting bound, port-preserving vertex splitting and parts of the cactus/forest argument. [Theta](lean/Erdos64/ShortTheta.lean) · [Splitting](lean/Erdos64/ThetaSplitObstructions.lean) · [Random forest](lean/Erdos64/ThetaRandomForest.lean) | The full bounded-degree forcing and limit argument, the absolute **even**-girth threshold, linear packing of bounded-size theta graphs, and the two-exit strengthening. |
-| §4.8 · deletion and treewidth | Finite series/parallel transitions and the implication from an appropriate realized leaf-block decomposition. [Leaf block](lean/Erdos64/ApexLeafBlock.lean) | Obtaining the decomposition from the original graph, the two-deletion reduction, and the general transversal and subdivision-packing bounds. |
-| §5 · finite constructions | The 370-vertex graph is cubic and has an explicit 64-cycle. Further finite checks concern the base graphs and replacement pieces. [370-vertex witness](lean/Erdos64/Witness370.lean) · [Splicing checks](lean/Erdos64/SpliceCertificate.lean) | The full cycle exclusions, extremal bounds and optimality arguments, including the 8,862-vertex bound. A cycle witness alone establishes no exclusion at shorter lengths. |
-| §§6.9–6.10, 6.12, 6.15–6.16 · odd cycles, paths and degree bounds | Selected deletion and prescribed-endpoint results, sumsets with given endpoint spectra, and parts of the boundary-matrix and finite-label classifications. [Odd cycles](lean/Erdos64/SplitOddCycles.lean) · [Endpoint paths](lean/Erdos64/TwoStepExtension.lean) · [Sumsets](lean/Erdos64/BlockLengthIntervals.lean) · [Boundary matrices](lean/Erdos64/SchurBoundaryWeight.lean) | The additional path-avoidance variants, realizing all spectrum hypotheses in an arbitrary block decomposition, and the full strengthened degree classifications. |
-| Other results | Some local parity and length lemmas. [Cut parity](lean/Erdos64/EdgeCutParity.lean) | The remaining §§6.1–6.7 applications, the large-order vertex-disjoint packing in §6.13, §§6.17–6.18, and the November 29 structural results are presented as written results. Computational checks have the scope stated in the notes. |
+| [§§1–3](docs/chapters/short-cycles.en.md) | **Partial Lean.** Half-girth path coverage, pentagon covers, and cubic graphs with every edge on a hexagon. Several local steps and finite classifications are checked. | **部分 Lean。** [半围长路覆盖、五圈覆盖、三正则图每条边都在六圈上](docs/chapters/short-cycles.zh.md)的全图结论还用到书面论证。 |
+| [Theorem 4](lean/Erdos64/TheoremFour.lean) | **Lean.** For $n\ge2^{2^{400}}$, even girth above $10^6\log_2\log_2 n$ suffices, without a degree cap. | **Lean 已证。** [定理 4](docs/theorem-4.zh.md)允许短奇圈，最大度不限，阶数及偶围长门槛如左。 |
+| [§4.5](lean/checks/section45/Paper45.lean) | **Lean.** A fixed ordinary-girth threshold suffices. Every counterexample has linearly many vertex-disjoint cycles of bounded length. | **Lean 已证。** [固定普通围长门槛与反例中线性多个点不交短圈](docs/chapters/girth.zh.md)。辅助的指定长度构造另有额外前提。 |
+| [§§4.6–4.8](docs/chapters/girth.en.md) | **Partial Lean.** An absolute even-girth threshold, linear packing of small thetas and deletion to treewidth two still use written or finite arguments. | **部分 Lean。** [固定偶围长、线性打包小 theta、删点到树宽二](docs/chapters/girth.zh.md)的完整结论还需书面或计算步骤。 |
+| [§5](docs/chapters/constructions.en.md) | **Computation and partial Lean.** Cubic constructions give $f(5)\le370$, $f(6)\le8862$. Lean checks cubicity and a 64-cycle for the 370-vertex graph. | **计算与部分 Lean。** [三张构造](docs/chapters/constructions.zh.md)的禁长范围由程序和书面证明核查。370 点的最优性限于指定底图和部件库。 |
+| [§§6.8–6.12](docs/chapters/separators.en.md) | **Lean for specified statements.** Bipartite reduction, strict neighborhood expansion, prescribed path lengths and small shores. Other variants are partial. | **指定命题已有 Lean 证明。** [二部降阶与严格邻域界](docs/chapters/reductions.zh.md)、[指定端点路长与小岸](docs/chapters/separators.zh.md)。其余推广逐项列出。 |
+| [§6.13](lean/Erdos64/CycleDeletion.lean) | **Lean.** In a connected graph of minimum degree at least three, edge-disjoint simple cycles can avoid a prescribed edge and have power-of-two **total** length. | **Lean 已证。** [避开指定边的边不交圈族](docs/chapters/separators.zh.md)的**总长**可取二次幂，圈族可以含多个圈。 |
+| [§§6.14–6.16](docs/chapters/factors.en.md) | **Lean for specified bounds.** If every odd cycle of a minimum counterexample goes through $x$ and all other vertices are cubic, $d(x)\ge12$. The support at equality is a 10-cycle and an isolated edge. | **指定界已有 Lean 证明。** [奇圈横截点度数和取等结构](docs/chapters/factors.zh.md)。另有一个高度点时 Lean 证明下界 11，书面结果提高到 13。 |
+| [§§6.17–6.18](docs/chapters/factors.en.md) | **Lean for main results.** Induced odd-cycle packings from the 2-factor deficit, and a power cycle for matched thetas of order at most seven. | **主命题已有 Lean 证明。** [生成二因子、诱导奇圈打包、小 theta 混接](docs/chapters/factors.zh.md)。混合类型的对数阶长度上界另用书面论证。 |
+| [§6.19](docs/lean.en.md) | **Lean for four exact intervals.** With short-cycle density and specified expansion, every even length in the corresponding window occurs. The critical four-dimensional case is partial. | **四类精确区间已用 Lean 证明。** [扩张条件、度数矩与区间端点](docs/lean.zh.md)。四维临界情形只完成部分估计。 |
+| [§6.20 onwards](docs/index.en.md) | **Written or computer-assisted.** Some planar ingredients are in Lean. Further topics include symmetry, matchings, separators, degree bounds and two-terminal networks. | **书面或计算机辅助。** [平面图的部分引理已用 Lean 证明](docs/chapters/expansion.zh.md)。[对称性、匹配、小割、度数、两端网络及补充结果](docs/index.zh.md)未声明整项形式化。 |
 
-## Reproducing the Lean checks
+## Reproducing the checks · 复核方法
 
-The toolchain is Lean 4.24.0. The Lake manifest pins mathlib and its dependencies. From a clone with Lean's toolchain manager and Git available, run
+The [Lean package](lean) pins Lean 4.24.0 and its dependencies. From the repository root, with Git and a Lean toolchain manager installed, run the following commands. The first build needs access to the pinned dependencies. For the separate computations use the [reproduction guide](docs/computations.en.md).
 
-```sh
+[Lean 工程](lean)使用 Lean 4.24.0 和锁定的依赖版本。从仓库根目录运行下列命令，首次构建需要取得对应依赖。计算程序另按[复核指南](docs/computations.zh.md)运行。
+
+~~~sh
 cd lean
 lake exe cache get
 lake build Erdos64
 lake env lean checks/section45/Paper45.lean
-```
+lake env lean checks/Archive.lean
+lake env lean checks/Statements.lean
+~~~
 
-The last command checks the §4.5 statements and prints the dependencies on axioms of four declarations, including `Section45Audit.paper45`. Each gives `propext`, `Classical.choice` and `Quot.sound`. Several finite checks elsewhere use `native_decide` and rely on native evaluation. In particular §6.14 also depends on `Lean.ofReduceBool` and `Lean.trustCompiler`. The bundled graph data are compile-time inputs to two of the finite checks. [Library entry point](lean/Erdos64.lean) · [Graph data](lean/data)
+The [archive check](lean/checks/Archive.lean) traversed 14,531 theorem constants across 357 project modules and 30 Jordan modules, including private and generated constants. Among the 79 detailed entries, 68 use only standard axioms or a subset of them, and 11 additionally use native evaluation. The aggregate check found no `sorryAx`. Counts of constants include intermediate lemmas and generated declarations.
 
-The 620-vertex base graph comes from the House of Graphs cage catalogue. Adapted Lean sources in the Liu–Montgomery development carry their upstream notices and Apache 2.0 license. [Catalogue entry (graph6)](https://houseofgraphs.org/data/cages/k3_g15_n620.g6) · [Upstream license](lean/Erdos64/LiuMontgomery/LICENSE)
+[归档检查](lean/checks/Archive.lean)追踪了 357 个项目模块和 30 个 Jordan 模块的 14,531 个定理常量，包含私有和自动生成的声明。79 条逐项列出的声明中，68 条只使用标准公理或其子集，11 条还依赖原生计算。全库依赖中未发现 `sorryAx`。常量数包含中间引理及自动生成项，不能据此计算独立数学成果的数量。
+
+## Sources and acknowledgments · 来源与致谢
+
+- The fixed ordinary-girth result also has a [preprint](https://doi.org/10.5281/zenodo.24635956) and a [separate Lean repository](https://github.com/Prixkuri/fixed-girth-power-cycles). 固定普通围长工作另有公开预印本与独立 Lean 仓库。
+- Adapted Liu–Montgomery sources retain their [notices and Apache 2.0 license](lean/Erdos64/LiuMontgomery/LICENSE). The Jordan modules retain their [EPFL–LARA provenance and license](lean/vendor/jordan/README.md). 两处移植均保留来源与许可。
+- The argument in [PlanarWinding](lean/Erdos64/PlanarWinding.lean) draws on [Tau Ceti's plane separation development](https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/Analysis/Complex/PlaneSeparation/Basic.lean). 平面分隔的分段延拓论证参考该公开实现。
+- The 620-vertex base is from [House of Graphs](https://houseofgraphs.org/data/cages/k3_g15_n620.g6). Other external results and data are cited where used. 620 点底图来自该图目录，其余文献与数据在相应条目就近标注。

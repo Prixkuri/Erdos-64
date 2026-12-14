@@ -35,11 +35,11 @@ theorem end_edge_not_mem_of_length {a b : V} (p : G.Walk a b) (hp : p.IsPath)
         simp at hl
     · exact (Walk.cons_isPath_iff _ _ |>.1 hp).2 (q.snd_mem_support_of_mem_edges he)
 
-/-- Read a cyclic sequence of distinct original vertices as a mathlib simple
-cycle. Chords of the sequence are allowed. -/
-theorem cycle_of_vertex_list (xs : List V) (hc : xs.IsChain G.Adj) (hn : xs.Nodup)
+/-- Read a cyclic sequence of distinct vertices as a simple cycle whose support
+tail is exactly the given sequence. -/
+theorem cycle_with_support_tail_of_vertex_list (xs : List V) (hc : xs.IsChain G.Adj) (hn : xs.Nodup)
     (wrap : ∀ x ∈ xs.getLast?, ∀ y ∈ xs.head?, G.Adj x y) (h3 : 3 ≤ xs.length) :
-    HasCycleLength G xs.length := by
+    ∃ (a : V) (C : G.Walk a a), C.IsCycle ∧ C.support.tail = xs ∧ C.length = xs.length := by
   cases xs with
   | nil => simp at h3
   | cons x xs =>
@@ -51,7 +51,15 @@ theorem cycle_of_vertex_list (xs : List V) (hc : xs.IsChain G.Adj) (hn : xs.Nodu
     rw [hp] at hl
     have hpath : p.IsPath := (Walk.isPath_def p).mpr (hp ▸ hn)
     refine ⟨y,.cons hxy p,(Walk.cons_isCycle_iff _ _).2
-      ⟨hpath,end_edge_not_mem_of_length p hpath (by omega)⟩, hl.symm⟩
+      ⟨hpath,end_edge_not_mem_of_length p hpath (by omega)⟩, hp, hl.symm⟩
+
+/-- Read a cyclic sequence of distinct original vertices as a mathlib simple
+cycle. Chords of the sequence are allowed. -/
+theorem cycle_of_vertex_list (xs : List V) (hc : xs.IsChain G.Adj) (hn : xs.Nodup)
+    (wrap : ∀ x ∈ xs.getLast?, ∀ y ∈ xs.head?, G.Adj x y) (h3 : 3 ≤ xs.length) :
+    HasCycleLength G xs.length := by
+  obtain ⟨a, C, cycle, _, len⟩ := cycle_with_support_tail_of_vertex_list xs hc hn wrap h3
+  exact ⟨a, C, cycle, len⟩
 
 /-- A consecutive portion of an original cycle. `starts` and `ends` may
 contain either low corner of a petal next to a virtual edge. -/
@@ -149,6 +157,22 @@ private theorem route_chain {ps : List (RoutePiece G)} {rs : List (List V)}
       obtain rfl : q = q' := by simpa using hq'
       exact hpq x (h.2.2.2.2.2 x hx) y hstart
 
+/-- The chosen routes concatenate in order to form a simple cycle. -/
+theorem cycle_of_fitting_routes {ps : List (RoutePiece G)} {rs : List (List V)}
+    (fits : List.Forall₂ RoutePiece.Fits ps rs)
+    (separate : ps.Pairwise fun a b => Disjoint a.carrier b.carrier)
+    (joined : ps.IsChain RoutePiece.Joins)
+    (wrap : ∀ p ∈ ps.getLast?, ∀ q ∈ ps.head?, p.Joins q)
+    (h3 : 3 ≤ rs.flatten.length) :
+    ∃ (a : V) (C : G.Walk a a),
+      C.IsCycle ∧ C.support.tail = rs.flatten ∧ C.length = rs.flatten.length := by
+  apply cycle_with_support_tail_of_vertex_list _ (route_chain fits joined)
+    (route_nodup fits separate) _ h3
+  intro x hx y hy
+  obtain ⟨p,hp,hpx⟩ := route_last fits hx
+  obtain ⟨q,hq,hqy⟩ := route_head fits hy
+  exact wrap p hp q hq x hpx y hqy
+
 /-- Independent local route choices realize every integer in their total
 interval as a simple cycle, including when more than one local length changes. -/
 theorem route_cycle_interval (ps : List (RoutePiece G))
@@ -160,12 +184,8 @@ theorem route_cycle_interval (ps : List (RoutePiece G))
     HasCycleLength G l := by
   obtain ⟨rs,hfit,hlen⟩ := choose_routes ps (l - (ps.map RoutePiece.lo).sum) (by omega)
   have he : rs.flatten.length = l := by omega
-  rw [← he]
-  apply cycle_of_vertex_list _ (route_chain hfit joined) (route_nodup hfit separate) _ (by omega)
-  intro x hx y hy
-  obtain ⟨p,hp,hpx⟩ := route_last hfit hx
-  obtain ⟨q,hq,hqy⟩ := route_head hfit hy
-  exact wrap p hp q hq x hpx y hqy
+  obtain ⟨a, C, cycle, _, len⟩ := cycle_of_fitting_routes hfit separate joined wrap (by omega)
+  exact ⟨a, C, cycle, len.trans he⟩
 
 section Turns
 

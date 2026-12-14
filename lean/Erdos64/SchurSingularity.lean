@@ -31,8 +31,8 @@ private theorem even_columns_kernel {R C : Type*} [DecidableEq C] [Fintype C]
         exact (by decide : ∀ z : ZMod 2, z + z = 0) _
 
 set_option maxHeartbeats 1200000 in
-/-- The Schur boundary operator has a nonzero kernel vector. -/
-theorem apex_schur_singular [Fintype V] (G : SimpleGraph V)
+/-- A missing unit column forces a weight-two row and hence a weight-two column. -/
+theorem apex_schur_double_column [Fintype V] (G : SimpleGraph V)
     (m : IsOrderMinimalCounterexample G) (x : V)
     (cubic : ∀ v, v ≠ x → Nat.card (G.neighborSet v) = 3)
     (W U : Set V) (hW : G.IsIndepSet W) (hU : G.IsIndepSet U)
@@ -42,7 +42,8 @@ theorem apex_schur_singular [Fintype V] (G : SimpleGraph V)
     let adj := fun (u : U) (w : W) => G.Adj u.val w.val
     let inv := ordinary_adjacency_bijective G m x cubic W U hW hU dis cover
     let K := boundarySchur adj T S inv
-    ∃ d ≠ 0, K d = 0 := by
+    ∃ (t : {u // T u}) (c : {w // S w}), K (Pi.single c 1) t ≠ 0 ∧
+      (Finset.univ.filter fun j => K (Pi.single j 1) t ≠ 0).card = 2 := by
   classical
   intro T S adj inv K
   let E := fun (r : {u // T u}) (c : {w // S w}) => K (Pi.single c 1) r ≠ 0
@@ -68,14 +69,34 @@ theorem apex_schur_singular [Fintype V] (G : SimpleGraph V)
         simpa [hit] using z
     · exact h
   obtain ⟨c,hc⟩ := Finset.card_pos.mp (show 0 < row.card by omega)
+  exact ⟨t,c,(Finset.mem_filter.mp hc).2,two⟩
+
+set_option maxHeartbeats 1200000 in
+/-- The Schur boundary operator has a nonzero kernel vector. -/
+theorem apex_schur_singular [Fintype V] (G : SimpleGraph V)
+    (m : IsOrderMinimalCounterexample G) (x : V)
+    (cubic : ∀ v, v ≠ x → Nat.card (G.neighborSet v) = 3)
+    (W U : Set V) (hW : G.IsIndepSet W) (hU : G.IsIndepSet U)
+    (dis : Disjoint W U) (cover : W ∪ U = ({x} : Set V)ᶜ) :
+    let T := fun u : U => G.Adj u.val x
+    let S := fun w : W => G.Adj w.val x
+    let adj := fun (u : U) (w : W) => G.Adj u.val w.val
+    let inv := ordinary_adjacency_bijective G m x cubic W U hW hU dis cover
+    let K := boundarySchur adj T S inv
+    ∃ d ≠ 0, K d = 0 := by
+  classical
+  intro T S adj inv K
+  let E := fun (r : {u // T u}) (c : {w // S w}) => K (Pi.single c 1) r ≠ 0
+  obtain ⟨t,c,hit,two⟩ := apex_schur_double_column G m x cubic W U hW hU dis cover
   let H := incidenceGraph (cycleIncidence E)
   let v : {u // T u} ⊕ {w // S w} := .inl t
   let D := H.connectedComponentMk v
-  have edge : H.Adj v (.inr c) := ⟨(Finset.mem_filter.mp hc).2,by
+  have edge : H.Adj v (.inr c) := ⟨hit,by
     convert two using 1
     congr 1
     ext j
-    simp [row]⟩
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+    rfl⟩
   obtain ⟨s,used,_,even⟩ := component_even_columns E
     (apex_schur_weight_agreement G m x cubic W U hW hU dis cover) D v rfl ⟨Sum.inr c,edge⟩
   apply even_columns_kernel K s used

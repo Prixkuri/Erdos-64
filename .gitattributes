@@ -1,0 +1,7 @@
+# Preserve the bytes of the published construction and proof inputs.
+computations/*.g6 text eol=lf
+computations/*.choices text eol=lf
+computations/*.orientation text eol=lf
+computations/*.txt text eol=lf
+computations/*.gz binary
+lean/data/* -text
