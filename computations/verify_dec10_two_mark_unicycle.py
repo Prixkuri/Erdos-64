@@ -1,4 +1,4 @@
-"""Finite path and cycle tables for eg64-dec10-two-mark-unicycle.md."""
+"""Finite path and cycle tables for ../docs/notes/eg64-dec10-two-mark-unicycle.en.md."""
 
 # letter, depths of F, depths of D (only lower bounds for the two deep types)
 sites = (

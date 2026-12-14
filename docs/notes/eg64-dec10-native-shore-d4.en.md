@@ -21,7 +21,7 @@ Let $k=d_H(s,t)$. If $k\ge2$, a shortest actual terminal path forms an isometric
 | 7 | None | 48,940 | 27 |
 | 8 | None | 1,016 | 24 |
 
-All eight cases closed completely, proving the theorem. This is a finite computational proof without Lean formalization. With actual maximum degree restricted to three an independent JavaScript implementation also closed all eight cases. For $k=1,\ldots,8$ it visited 10,917, 19,958, 21,198, 24,876, 17,503, 9,355, 2,003 and 258 states. With no degree cap that implementation also closed distance five (1,845,278 states, maximum order 28), six (609,469 states, maximum order 28), seven (44,118 states, maximum order 27) and eight (981 states, maximum order 24).
+All eight cases closed completely, proving the theorem. This is a finite computational proof without Lean formalization. With actual maximum degree restricted to three an independent JavaScript implementation also closed all eight cases. For $k=1,\ldots,8$ it visited 10,917, 19,958, 21,198, 24,876, 17,503, 9,355, 2,003 and 258 states. With no degree cap, the independent implementation also closed all eight distances. In the same order it visited 1,549,214, 2,024,979, 3,712,286, 9,319,555, 1,845,278, 609,469, 44,118 and 981 states, **19,105,880** in total. The maximum orders were 34, 34, 35, 35, 28, 28, 27 and 24. The JavaScript checker skips some previously closed states, so its counts can differ from those of the C program.
 
 The most time-consuming case, distance four, was also split into six runs at the fifth branching choice, assigning the 4,518 entries by traversal index modulo six in a deterministic order. These runs closed 1,462,709, 1,082,403, 1,218,833, 5,854,847, 942,401 and 1,087,589 nodes. Subtracting five duplicates of the 1,166 common initial states gives exactly 11,642,952 nodes for the full tree. This is a partitioned replay of the same native program.
 
@@ -54,5 +54,6 @@ In PowerShell the following calls the [independent JavaScript checker](../../com
 $env:EG64_REAL_MAX_DEGREE=3
 node crosscheck_dec10_compact_shore_d4.mjs 120 1 2 3 4 5 6 7 8
 $env:EG64_REAL_MAX_DEGREE=0
-node crosscheck_dec10_compact_shore_d4.mjs 1800 5 6 7 8
+$env:EG64_MAX_STATES=24000000
+node crosscheck_dec10_compact_shore_d4.mjs 12600 1 2 3 4 5 6 7 8
 ~~~

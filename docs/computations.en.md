@@ -27,7 +27,9 @@ python -B computations/replay.py all
 | `local` | 3 | All 263 reachable states for [leaf block spectra](notes/eg64-cut-vertex-leaf-spectra.en.md), matchings on [two open paths](notes/eg64-cycle-permutation-rung-obstruction.en.md) of up to 20 vertices each, and three sharp windows with three examples for [tripods](notes/eg64-cycle-tripod-shapes.en.md). |
 | `further` | 17 | A marked-graph check through order 12, short terminal ears through 11, a 451-state pathwidth recurrence, a two-span window ending at 28, and further small cases. [Path expansions](notes/eg64-cubic-path-expansions.en.md) compare two exact calculations at all lengths for three inputs. [Matching results](chapters/matchings.en.md) |
 
-A line saying a single return can fail is part of the intermediate classification. For example the pentagon check retains lengths 2 through 6 for one return and reports zero failed pairs. For the [compressed odd-theta test](../computations/verify_dec10_short_theta_compressed.py), 52 of 156 allowed length classes contain a power cycle, while 104 fail the tested depth assignments. These counts apply to the encoded conditions. Extending the compression to every attached tree of a general rank-two core requires a separate argument. [Scope of the short-theta analysis](notes/eg64-dec10-short-theta.en.md)
+In the [pentagon cluster check](../computations/verify_pentagon_clusters.py) a single return can fail only at lengths 2 through 6. No pair of exits makes all three candidate cycles fail. [N393 (Chinese)](notes/pentagon-cluster-reset.zh.md) and [Lean entry 04](fidelity.en.md#f04) use B on an ordinary pentagon $P$ only at phase 2 and reset the phase to 0 after $T$ or $K$. A separate run of the [AAAB checker](../computations/verify_pentagon_cluster_returns.py) advances the phase by position throughout and uses B on $P$ at phase 3. It leaves two labeled exceptions that are reflections of the same suffix. That version still needs the longest-path rerouting argument at the top of the script.
+
+For the [compressed odd-theta test](../computations/verify_dec10_short_theta_compressed.py), 52 of 156 allowed length classes contain a power cycle, while 104 fail the tested depth assignments. These counts apply to the encoded conditions. Extending the compression to every attached tree of a general rank-two core requires a separate argument. [Scope of the short-theta analysis](notes/eg64-dec10-short-theta.en.md)
 
 A separate [height check for attached trees](notes/eg64-dec10-odd-theta-branches.en.md) assumes the long-arm reduction. Up to height 30 the 14,119 candidate arm words give 6,001 compatible unordered pairs and no pairwise compatible triple. This yields necessary height and order bounds. Arbitrary heights remain open.
 
@@ -57,16 +59,34 @@ for k in 1 2 3 4 5 6 7 8; do ./shore4 "$k" 3600 4 || break; done
 
 All eight full roots returned `CLOSED` with no real degree cap. In increasing terminal distance the node counts were 2,130,915, 2,635,229, 4,656,475, 11,642,952, 2,218,417, 752,508, 48,940 and 1,016. The total is **24,086,452 search nodes**. The largest state had 35 vertices. This is an observed search size. The theorem imposes no host order bound. A capacity limit, timeout or completion candidate produces `UNDECIDED`.
 
-The [independent JavaScript checker](../computations/crosscheck_dec10_compact_shore_d4.mjs) also covered all eight terminal distances with actual maximum degree three and distances 5 through 8 with no degree cap. The latter four closed after 1,845,278, 609,469, 44,118 and 981 states respectively. These PowerShell commands run from `computations` separately from the routine replay. The default state limit per run is 4,000,000. Reaching any limit gives no closure.
+The [independent JavaScript checker](../computations/crosscheck_dec10_compact_shore_d4.mjs) closed all eight distances both with real degrees capped at three and without that cap. With no cap it visited 1,549,214, 2,024,979, 3,712,286, 9,319,555, 1,845,278, 609,469, 44,118 and 981 states in increasing order of terminal distance, **19,105,880 states** in total. This implementation skips some previously closed states. These PowerShell commands run from `computations` separately from the routine replay. The default state limit per run is 4,000,000. Reaching any limit gives no closure.
 
 ~~~powershell
 $env:EG64_REAL_MAX_DEGREE=3
 node crosscheck_dec10_compact_shore_d4.mjs 240 1 2 3 4 5 6 7 8
 $env:EG64_REAL_MAX_DEGREE=0
-node crosscheck_dec10_compact_shore_d4.mjs 2400 8 7 6 5
+$env:EG64_MAX_STATES=24000000
+node crosscheck_dec10_compact_shore_d4.mjs 12600 1 2 3 4 5 6 7 8
 ~~~
 
 Separately the [nauty cross-check](../computations/crosscheck_dec10_max_orbits_nauty.c) uses [nauty 2.9.3](https://users.cecs.anu.edu.au/~bdm/nauty/). Copy the C file to a configured nauty source directory, follow its header and use `./gengfd -cf N` without `-u` for each order 2 through 15. The connected unlabeled graphs avoiding 4- and 8-cycles at orders 13, 14 and 15 numbered 179,430, 797,282 and 3,636,897 respectively. There were no feasible markings at any tested order. [Marking rules and implications](notes/eg64-dec10-largest-orbits.en.md)
+
+## 27 additional checks
+
+Each program below ran successfully outside the 85 commands above. From `computations` run `python -B -E -X utf8 verify_abelian_rectangles.py`, substituting any filename in the table. None takes positional arguments for these checks. The first program tested 12,600 overlapping cycle pairs in $K_6$. The matching check `verify_two_span_cycle_matching.py` covered 400 templates. The corresponding notes specify the assumptions and scope of each calculation.
+
+<details><summary>View all 27 programs by topic</summary>
+
+| Topic | Files |
+| --- | --- |
+| Covers and groups | [`verify_abelian_rectangles.py`](../computations/verify_abelian_rectangles.py) · [`verify_cap_lifts.py`](../computations/verify_cap_lifts.py) · [`check_split_27.py`](../computations/check_split_27.py) · [`verify_prime_affine_covers.py`](../computations/verify_prime_affine_covers.py) |
+| Pentagons and polygon factors | [`verify_pentagon_cluster_turns.py`](../computations/verify_pentagon_cluster_turns.py) · [`verify_pentagon_cluster_returns.py`](../computations/verify_pentagon_cluster_returns.py) · [`verify_pentagon_cluster_singleton.py`](../computations/verify_pentagon_cluster_singleton.py) · [`heptagon_factor_turns.py`](../computations/heptagon_factor_turns.py) · [`polygon_factor_returns.py`](../computations/polygon_factor_returns.py) |
+| Ports and small cuts | [`verify_defect_thirteen_boundary.py`](../computations/verify_defect_thirteen_boundary.py) · [`verify_defect_thirteen_ports.py`](../computations/verify_defect_thirteen_ports.py) · [`eg64_three_cut_odd_core_verify.py`](../computations/eg64_three_cut_odd_core_verify.py) · [`eg64_six_port_crosscheck.py`](../computations/eg64_six_port_crosscheck.py) |
+| Faces, hexagons and weighted graphs | [`eg64_288_verify.py`](../computations/eg64_288_verify.py) · [`facial_patch.py`](../computations/facial_patch.py) · [`verify_hex_patch.py`](../computations/verify_hex_patch.py) · [`verify_hex_patch_odd_pair.py`](../computations/verify_hex_patch_odd_pair.py) · [`verify_hexagon_edge_defects.py`](../computations/verify_hexagon_edge_defects.py) |
+| Matchings and chord spans | [`verify-two-spans.py`](../computations/verify-two-spans.py) · [`verify_low_multiplicity_chords.py`](../computations/verify_low_multiplicity_chords.py) · [`verify_matching_period_width.py`](../computations/verify_matching_period_width.py) · [`verify_two_span_cycle_matching.py`](../computations/verify_two_span_cycle_matching.py) |
+| Circumference, packing and spectral bounds | [`foundry-circumference.py`](../computations/foundry-circumference.py) · [`verify_feedback_six.py`](../computations/verify_feedback_six.py) · [`verify_local_walk_obstruction.py`](../computations/verify_local_walk_obstruction.py) · [`verify_short_rank_four.py`](../computations/verify_short_rank_four.py) · [`verify_spectral_deletion.py`](../computations/verify_spectral_deletion.py) |
+
+</details>
 
 ## Other programs
 

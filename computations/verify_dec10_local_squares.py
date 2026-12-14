@@ -1,4 +1,4 @@
-"""Finite checks for eg64-dec10-local-squares.md. No dependencies."""
+"""Finite checks for ../docs/notes/eg64-dec10-local-squares.en.md. No dependencies."""
 from collections import Counter
 
 

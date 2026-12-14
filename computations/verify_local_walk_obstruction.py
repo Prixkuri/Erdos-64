@@ -1,4 +1,4 @@
-"""Verify the finite port data in locally-simple-primitive-walks.md."""
+"""Verify the finite port data in ../docs/notes/locally-simple-primitive-walks.zh.md."""
 import json
 from collections import Counter
 from fractions import Fraction

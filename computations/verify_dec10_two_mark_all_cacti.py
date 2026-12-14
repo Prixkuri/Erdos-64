@@ -1,4 +1,4 @@
-"""Verify the fixed tables in eg64-dec10-two-mark-all-cacti.md, using only Python."""
+"""Verify the fixed tables in ../docs/notes/eg64-dec10-two-mark-all-cacti.en.md, using only Python."""
 from functools import lru_cache
 from verify_dec10_two_mark_cactus import depths, linear
 from verify_dec10_two_mark_unicycle import sites, valid

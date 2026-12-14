@@ -1,4 +1,4 @@
-"""Verify the integer inequalities in spectral-deletion.md for 2048 vertices."""
+"""Verify the integer inequalities in ../docs/notes/spectral-deletion.zh.md for 2048 vertices."""
 
 def trace_bound_positive(vertices, cubic_vertices):
     length = 32

@@ -1,4 +1,4 @@
-"""Check small triangle-free rank-four blocks in short-cycle-packing.md."""
+"""Check small triangle-free rank-four blocks in ../docs/notes/short-cycle-packing.zh.md."""
 
 from itertools import combinations, combinations_with_replacement, permutations
 
